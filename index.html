@@ -87,7 +87,20 @@ h1 .in{display:block;margin-top:8px;font-size:26px;color:var(--sun-ink)}
 .shop .motto{margin-top:4px;font-size:18px;font-weight:800;line-height:1.5;color:var(--deep)}
 .shop .small{margin-top:6px;font-size:16px;opacity:.85}
 .ico img{width:100%;height:100%;border-radius:50%;object-fit:cover;padding:3px}
-.also{margin-top:28px;display:grid;gap:12px}
+.artist{position:relative;margin-top:28px;padding:20px 18px;border-radius:24px;background:linear-gradient(160deg,#24394a,#1b6694);color:#fff}
+.artist .eyebrow{font-size:16px;font-weight:800;color:#ffd7b3}
+.artist .row{display:flex;gap:14px;align-items:center;margin-top:8px}
+.artist img{flex:none;width:84px;height:84px;border-radius:50%;border:3px solid #ffd7b3;object-fit:cover}
+.artist h2{font-size:22px;line-height:1.3}
+.artist h2 small{display:block;font-size:16px;font-weight:700;opacity:.9}
+.artist p{margin-top:10px}
+.artist .time{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:16px;background:#fff;color:var(--deep);font-weight:800}
+.artist a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;background:#fff;color:var(--deep);font-weight:700;text-decoration:none}
+.artist a svg{width:20px;height:20px}
+.shop .bio{margin-top:4px;font-size:16px;opacity:.85}
+.shop .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shop .tags span{padding:0 10px;border-radius:999px;background:#fff;font-size:16px;font-weight:700;color:var(--deep);line-height:1.8}
+.also{margin-top:16px;display:grid;gap:12px}
 .also div{padding:16px;border-radius:20px;background:var(--sky-soft)}
 .also h2{font-size:18px;color:var(--deep)}
 
@@ -143,8 +156,18 @@ footer .priv b{display:block}
   <h2 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">お店の一覧</h2>
   <div id="list"></div>
 
+  <section class="artist" aria-label="音楽の演奏">
+    <p class="eyebrow">境内で、生演奏</p>
+    <div class="row">
+      <img src="logo/raitom_accoustic.jpg" alt="" width="84" height="84" loading="lazy">
+      <h2>来十夢<small>RAITOM ／ アコギ弾き語り</small></h2>
+    </div>
+    <p>アコギの弾き語りとギターソロ。洋楽のカバーやオリジナル曲を演奏します。気に入ったら、投げ銭でどうぞ。</p>
+    <span class="time" id="liveTime"></span><br>
+    <a id="artistIg" href="https://www.instagram.com/raitom_accoustic/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>来十夢のインスタを見る</a>
+  </section>
+
   <section class="also" aria-label="お店のほかに">
-    <div><h2>音楽の演奏</h2><p>来十夢（RAITOM）の演奏があります。気に入ったら投げ銭でどうぞ。</p></div>
     <div><h2>お子さまの手形アート</h2><p>小さな手で、冬の思い出づくり。ブースに来てね。</p></div>
   </section>
 
@@ -166,22 +189,24 @@ footer .priv b{display:block}
           form＝アンケートのURL（https:// で始まる物だけ使う）。空＝ボタンを出さない
           survey:'no'＝アンケートに参加しない店（「特典の対象外」と出す）
           cat:'host'＝運営ブース。どの分類で絞っても一番上に出る ／ motto＝ひとこと
+          bio＝インスタから拾った一行紹介 ／ tags＝小さい札（例：['子ども向け']）
           logo＝お店のマークの画像（このページと同じ場所の logo/ に置いた物）。空＝絵の印   */
 var POSTHOG_KEY = '';
+var LIVE_TIME = '';   // 演奏の時間（例：'11:00〜 ／ 13:30〜'）。空なら「当日、会場でお知らせします」
 var SHOPS = [
- {name:'みんなのgrace', cat:'host', motto:'みんなでつくる、みんなの陽だまり。', what:'メロン・野菜などの委託販売もしています', gift:'', cond:'', insta:'minnanograce', form:'', logo:'logo/minnanograce.jpg'},
- {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', logo:'logo/takopon0141.jpg'},
- {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:'', logo:'logo/sayu.ear.pro.osaka.jpg'},
- {name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:'', logo:'logo/ayazuki_handmade.jpg'},
- {name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:'', logo:'logo/fukufukudou33.jpg'},
- {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:'', logo:'logo/rabbitcoffee_isao.jpg'},
- {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:'', logo:'logo/salonmyprecious.jpg'},
- {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:'', logo:'logo/pyon2021.03.jpg'},
- {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', survey:'no'},
+ {name:'みんなのgrace', cat:'host', motto:'みんなでつくる、みんなの陽だまり。', what:'メロン・野菜などの委託販売もしています', gift:'', cond:'', insta:'minnanograce', form:'', bio:'岸和田から、お店と人と音楽がつながる場をつくっています。', logo:'logo/minnanograce.jpg'},
+ {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', bio:'「ずーっとやりたかった」たこ焼き屋さん。', logo:'logo/takopon0141.jpg'},
+ {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:'', bio:'東岸和田のプライベートサロン。', logo:'logo/sayu.ear.pro.osaka.jpg'},
+ {name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:'', bio:'ハンドメイドのヘアアクセサリー。作り方の講座もしています。', logo:'logo/ayazuki_handmade.jpg'},
+ {name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:'', bio:'国産小麦で焼き上げるベビーカステラ。味もトッピングもいろいろ。', logo:'logo/fukufukudou33.jpg'},
+ {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:'', bio:'岸里玉出のカフェ。こだわりの珈琲を持ってきてくれます。', logo:'logo/rabbitcoffee_isao.jpg'},
+ {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:'', bio:'元メーカーエステティシャンの、和泉大宮のプライベートサロン。', logo:'logo/salonmyprecious.jpg'},
+ {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:'', bio:'米粉で、白砂糖を使わずに作るお菓子。和の心をぎゅっと。', logo:'logo/pyon2021.03.jpg'},
+ {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', tags:['子ども向け'], survey:'no'},
  {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'',                      form:''},
- {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', logo:'logo/cocoro.tomoco.jpg'},
- {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', logo:'logo/mio931014.jpg'},
- {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', logo:'logo/ashitanopan_fufu.jpg'},
+ {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', bio:'ココロとカラダのつながりを大切に。', logo:'logo/cocoro.tomoco.jpg'},
+ {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', bio:'熊本の恵みをマルシェで。馬肉コロッケが人気。', logo:'logo/mio931014.jpg'},
+ {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', bio:'国産小麦と自家製酵母。卵・乳を使わないベーグルとパン。', logo:'logo/ashitanopan_fufu.jpg'},
  {name:'fiore フィオーレ',          cat:'goods', what:'招福お正月飾り・小物・アクセサリー',         gift:'', cond:'',  insta:'',                      form:''},
  {name:'占星術師メーテル',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
  {name:'三結',                      cat:'goods', what:'（内容は確認中）',                           gift:'', cond:'',  insta:'',                      form:''}
@@ -238,7 +263,9 @@ function draw(cat){
          (form ? '<span class="tag">アンケート特典あり</span>' : '') +
          '<p class="kind">' + k.label + '</p>' +
          '<h3>' + esc(s.name) + '</h3>' +
-         (s.motto ? '<p class="motto">' + esc(s.motto) + '</p><p class="small">' + esc(s.what) + '</p>' : '<p class="what">' + esc(s.what) + '</p>') +
+         (s.motto ? '<p class="motto">' + esc(s.motto) + '</p>' + (s.bio ? '<p class="bio">' + esc(s.bio) + '</p>' : '') + '<p class="small">' + esc(s.what) + '</p>'
+                  : '<p class="what">' + esc(s.what) + '</p>' + (s.bio ? '<p class="bio">' + esc(s.bio) + '</p>' : '')) +
+         ((s.tags && s.tags.length) ? '<p class="tags">' + s.tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
          (note ? '<p class="note">' + esc(note) + '</p>' : '') +
          (s.survey === 'no' ? '<p class="off">このお店はアンケートの特典の対象外です</p>' : '') +
          '<div class="btns">' +
@@ -250,6 +277,7 @@ function draw(cat){
 }
 
 document.getElementById('total').textContent = SHOPS.length;
+document.getElementById('liveTime').textContent = LIVE_TIME ? '演奏の時間：' + LIVE_TIME : '演奏の時間は、当日会場でお知らせします';
 var btns = document.querySelectorAll('.cats button');
 btns.forEach(function(b){
   var c = b.dataset.cat;
@@ -268,6 +296,7 @@ document.getElementById('list').addEventListener('click', function(e){
   var s = SHOPS[+a.dataset.i];
   track(a.classList.contains('sv') ? 'survey_click' : 'insta_click', {shop: s.name});
 });
+document.getElementById('artistIg').addEventListener('click', function(){ track('insta_click', {shop: '来十夢（演奏）'}); });
 document.getElementById('graceIg').addEventListener('click', function(){ track('insta_click', {shop: 'grace（下の案内）'}); });
 
 draw('all');
