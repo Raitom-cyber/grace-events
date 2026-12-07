@@ -11,7 +11,7 @@ html{-webkit-text-size-adjust:100%}
 body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.7;background:#f3f9fd;color:#1f3442;min-height:100vh}
 main{max-width:560px;margin:0 auto;padding:0 16px 48px}
 header{padding:28px 0 8px;text-align:center}
-.date{display:inline-block;padding:2px 12px;border-radius:999px;background:#4aa8de;color:#fff;font-weight:700;font-size:15px}
+.date{display:inline-block;padding:2px 12px;border-radius:999px;background:#1d6a99;color:#fff;font-weight:700;font-size:15px}
 h1{font-size:30px;font-weight:800;line-height:1.3;margin-top:10px;color:#1d6a99}
 .lead{margin-top:6px}
 .gift{margin:20px 0;padding:16px;background:#fff;border:3px dashed #4aa8de;border-radius:18px}
@@ -19,7 +19,7 @@ h1{font-size:30px;font-weight:800;line-height:1.3;margin-top:10px;color:#1d6a99}
 .gift p{margin-top:6px;font-size:16px}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .cats button{min-height:44px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;border:2px solid #4aa8de;border-radius:999px;background:#fff;color:#1d6a99}
-.cats button[aria-pressed=true]{background:#4aa8de;color:#fff}
+.cats button[aria-pressed=true]{background:#1d6a99;border-color:#1d6a99;color:#fff}
 .shop{padding:14px 16px;margin-bottom:12px;background:#fff;border-radius:16px;border-left:8px solid var(--c)}
 .shop h2{font-size:19px;line-height:1.35}
 .shop .what{margin-top:2px}
@@ -27,7 +27,7 @@ h1{font-size:30px;font-weight:800;line-height:1.3;margin-top:10px;color:#1d6a99}
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btns:empty{display:none}
 .btns a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-size:16px;font-weight:700;text-decoration:none;flex:1 1 140px;text-align:center;border-radius:12px}
-.btns .sv{background:#4aa8de;color:#fff}
+.btns .sv{background:#1d6a99;color:#fff}
 .btns .ig{background:#fff;color:#1d6a99;border:2px solid #9fd0ee}
 .extra{margin-top:24px;padding:16px;background:#e2f2fb;border-radius:16px}
 .extra h2{font-size:18px}
@@ -47,17 +47,17 @@ footer a{font-weight:700;color:#1d6a99}
 
   <section class="gift" aria-label="アンケートの特典">
     <b>お店のアンケートに答えると、そのお店で100円引き</b>
-    <p>500円以上のお買い上げで使えます。先着100人まで。アンケートはお店の前で答えて、送った画面をお店の人に見せてください。</p>
+    <p>500円以上のお買い上げで使えます。先着100人まで。アンケートは各お店に置いてあるQRから、お店の前で答えて、送った画面をお店の人に見せてください（一部のお店は特典が違います）。</p>
   </section>
 
   <div class="cats" role="group" aria-label="お店の種類">
     <button type="button" data-cat="all" aria-pressed="true">すべて</button>
     <button type="button" data-cat="food" aria-pressed="false">食べる・飲む</button>
     <button type="button" data-cat="care" aria-pressed="false">癒し・占い</button>
-    <button type="button" data-cat="goods" aria-pressed="false">物・雑貨</button>
+    <button type="button" data-cat="goods" aria-pressed="false">物・雑貨・子ども</button>
   </div>
 
-  <div id="list" aria-live="polite"></div>
+  <div id="list"></div>
 
   <section class="extra">
     <h2>お店のほかに</h2>
@@ -66,7 +66,7 @@ footer a{font-weight:700;color:#1d6a99}
 
   <footer>
     <p>主催：みんなのgrace　<a id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener">graceのインスタを見る</a></p>
-    <p style="margin-top:8px">このページは、見られた回数とボタンが押された回数だけを数えています。お名前などは集めません。</p>
+    <p style="margin-top:8px">このページは、見られた回数・押されたボタンなど、だれか分からない情報だけを数えています。お名前などは集めません。</p>
   </footer>
 </main>
 <script>
@@ -79,18 +79,18 @@ var POSTHOG_KEY = '';
 var SHOPS = [
  {name:'運営ブース（grace）',      cat:'goods', what:'メロン・野菜などの委託販売',                 gift:'', cond:'',  insta:'minnanograce',          form:''},
  {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:''},
- {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳のエステ',               gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:''},
+ {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:''},
  {name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:''},
  {name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:''},
  {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:''},
- {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク',           gift:'', cond:'',  insta:'salonmyprecious',       form:''},
+ {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:''},
  {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:''},
- {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール',                           gift:'シール1枚プレゼント', cond:'-', insta:'fukumotoshoten0113', form:''},
+ {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'シール1枚プレゼント', cond:'-', insta:'fukumotoshoten0113', form:''},
  {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'',                      form:''},
  {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:''},
- {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・お弁当・はりはり汁', gift:'', cond:'', insta:'mio931014',          form:''},
+ {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:''},
  {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:''},
- {name:'fiore フィオーレ',          cat:'goods', what:'お正月飾り・小物・アクセサリー',             gift:'', cond:'',  insta:'',                      form:''},
+ {name:'fiore フィオーレ',          cat:'goods', what:'招福お正月飾り・小物・アクセサリー',         gift:'', cond:'',  insta:'',                      form:''},
  {name:'占星術師メーテル',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
  {name:'三結',                      cat:'goods', what:'（内容は確認中）',                           gift:'', cond:'',  insta:'',                      form:''}
 ];
@@ -98,9 +98,9 @@ var SHOPS = [
 
 var COL = {food:'#f59e0b', care:'#a78bfa', goods:'#34d399'};
 
-function track(ev, props){ if (window.posthog && POSTHOG_KEY) window.posthog.capture(ev, props); }
+function track(ev, props){ try { if (window.posthog && POSTHOG_KEY) window.posthog.capture(ev, props); } catch (e) {} }
 
-if (POSTHOG_KEY) {
+if (POSTHOG_KEY) { try {
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   window.posthog.init(POSTHOG_KEY, {
     api_host: 'https://eu.i.posthog.com',   // EUのサーバー
@@ -112,7 +112,7 @@ if (POSTHOG_KEY) {
     capture_pageleave: true,
     person_profiles: 'identified_only'
   });
-}
+} catch (e) { /* 数える仕組みが失敗しても、お店の一覧は必ず出す */ } }
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
