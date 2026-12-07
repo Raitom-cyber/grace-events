@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My grace in 光攝寺 12/20 お店一覧</title>
+<meta name="description" content="12月20日（日）My grace in 光攝寺 に出ているお店の一覧です。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.7;background:#f3f9fd;color:#1f3442;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header{padding:28px 0 8px;text-align:center}
+.date{display:inline-block;padding:2px 12px;border-radius:999px;background:#4aa8de;color:#fff;font-weight:700;font-size:15px}
+h1{font-size:30px;font-weight:800;line-height:1.3;margin-top:10px;color:#1d6a99}
+.lead{margin-top:6px}
+.gift{margin:20px 0;padding:16px;background:#fff;border:3px dashed #4aa8de;border-radius:18px}
+.gift b{display:block;font-size:19px;line-height:1.4}
+.gift p{margin-top:6px;font-size:16px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.cats button{min-height:44px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;border:2px solid #4aa8de;border-radius:999px;background:#fff;color:#1d6a99}
+.cats button[aria-pressed=true]{background:#4aa8de;color:#fff}
+.shop{padding:14px 16px;margin-bottom:12px;background:#fff;border-radius:16px;border-left:8px solid var(--c)}
+.shop h2{font-size:19px;line-height:1.35}
+.shop .what{margin-top:2px}
+.shop .note{margin-top:6px;font-size:16px;font-weight:700;color:#c2410c}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btns:empty{display:none}
+.btns a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-size:16px;font-weight:700;text-decoration:none;flex:1 1 140px;text-align:center;border-radius:12px}
+.btns .sv{background:#4aa8de;color:#fff}
+.btns .ig{background:#fff;color:#1d6a99;border:2px solid #9fd0ee}
+.extra{margin-top:24px;padding:16px;background:#e2f2fb;border-radius:16px}
+.extra h2{font-size:18px}
+footer{margin-top:28px;font-size:16px}
+footer a{font-weight:700;color:#1d6a99}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="date">12月20日（日）光攝寺</span>
+    <h1>My grace in 光攝寺</h1>
+    <p class="lead">きょう出ているお店の一覧です。気になるお店を見つけてね。</p>
+  </header>
+
+  <section class="gift" aria-label="アンケートの特典">
+    <b>お店のアンケートに答えると、そのお店で100円引き</b>
+    <p>500円以上のお買い上げで使えます。先着100人まで。アンケートはお店の前で答えて、送った画面をお店の人に見せてください。</p>
+  </section>
+
+  <div class="cats" role="group" aria-label="お店の種類">
+    <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+    <button type="button" data-cat="food" aria-pressed="false">食べる・飲む</button>
+    <button type="button" data-cat="care" aria-pressed="false">癒し・占い</button>
+    <button type="button" data-cat="goods" aria-pressed="false">物・雑貨</button>
+  </div>
+
+  <div id="list" aria-live="polite"></div>
+
+  <section class="extra">
+    <h2>お店のほかに</h2>
+    <p>来十夢（RAITOM）の演奏があります。気に入ったら投げ銭でどうぞ。お子さまの手形アートのブースもあります。</p>
+  </section>
+
+  <footer>
+    <p>主催：みんなのgrace　<a id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener">graceのインスタを見る</a></p>
+    <p style="margin-top:8px">このページは、見られた回数とボタンが押された回数だけを数えています。お名前などは集めません。</p>
+  </footer>
+</main>
+<script>
+/* ===== 直すのはここだけ =====
+   POSTHOG_KEY：PostHogのプロジェクトキー（phc_で始まる）。空なら何も読み込まない＝外への通信0
+   SHOPS：1店1行。cat＝food（食べる・飲む）/ care（癒し・占い）/ goods（物・雑貨）
+          gift 空＝100円引き ／ cond 空＝500円以上のお買い上げで ／ cond '-'＝条件なし
+          insta 空＝インスタのボタンを出さない ／ form 空＝アンケートのボタンを出さない   */
+var POSTHOG_KEY = '';
+var SHOPS = [
+ {name:'運営ブース（grace）',      cat:'goods', what:'メロン・野菜などの委託販売',                 gift:'', cond:'',  insta:'minnanograce',          form:''},
+ {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:''},
+ {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳のエステ',               gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:''},
+ {name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handemade',     form:''},
+ {name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:''},
+ {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:''},
+ {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク',           gift:'', cond:'',  insta:'salonmyprecious',       form:''},
+ {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:''},
+ {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール',                           gift:'シール1枚プレゼント', cond:'-', insta:'fukumotoshoten0113', form:''},
+ {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'donchan.tacoskishiwada',form:''},
+ {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:''},
+ {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・お弁当・はりはり汁', gift:'', cond:'', insta:'mio931014',          form:''},
+ {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:''},
+ {name:'fiore フィオーレ',          cat:'goods', what:'お正月飾り・小物・アクセサリー',             gift:'', cond:'',  insta:'',                      form:''},
+ {name:'占星術師メーテル',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
+ {name:'三結',                      cat:'goods', what:'（内容は確認中）',                           gift:'', cond:'',  insta:'',                      form:''}
+];
+/* ===== ここまで ===== */
+
+var COL = {food:'#f59e0b', care:'#a78bfa', goods:'#34d399'};
+
+function track(ev, props){ if (window.posthog && POSTHOG_KEY) window.posthog.capture(ev, props); }
+
+if (POSTHOG_KEY) {
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  window.posthog.init(POSTHOG_KEY, {
+    api_host: 'https://eu.i.posthog.com',   // EUのサーバー
+    cookieless_mode: 'always',              // クッキーを使わない
+    disable_session_recording: true,        // 録画しない
+    disable_surveys: true,
+    autocapture: false,                     // 決めたボタンだけ数える
+    capture_pageview: true,
+    capture_pageleave: true,
+    person_profiles: 'identified_only'
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+function draw(cat){
+  var h = '';
+  SHOPS.forEach(function(s, i){
+    if (cat !== 'all' && s.cat !== cat) return;
+    var note = '';
+    if (s.form) {
+      var gift = s.gift || '100円引き';
+      var cond = s.cond === '-' ? '' : (s.cond || '500円以上のお買い上げで');
+      note = 'アンケートの特典：' + (cond ? cond + ' ' : '') + gift;
+    }
+    h += '<article class="shop" style="--c:' + COL[s.cat] + '">' +
+         '<h2>' + esc(s.name) + '</h2><p class="what">' + esc(s.what) + '</p>' +
+         (note ? '<p class="note">' + esc(note) + '</p>' : '') +
+         '<div class="btns">' +
+         (s.form ? '<a class="sv" data-i="' + i + '" href="' + esc(s.form) + '" target="_blank" rel="noopener">アンケートに答える</a>' : '') +
+         (s.insta ? '<a class="ig" data-i="' + i + '" href="https://www.instagram.com/' + encodeURIComponent(s.insta) + '/" target="_blank" rel="noopener">インスタを見る</a>' : '') +
+         '</div></article>';
+  });
+  document.getElementById('list').innerHTML = h;
+}
+
+document.querySelectorAll('.cats button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.cats button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    draw(b.dataset.cat);
+    track('cat_click', {cat: b.dataset.cat});
+  });
+});
+document.getElementById('list').addEventListener('click', function(e){
+  var a = e.target.closest('a[data-i]'); if (!a) return;
+  var s = SHOPS[+a.dataset.i];
+  track(a.classList.contains('sv') ? 'survey_click' : 'insta_click', {shop: s.name});
+});
+document.getElementById('graceIg').addEventListener('click', function(){ track('insta_click', {shop: 'grace（下の案内）'}); });
+
+draw('all');
+</script>
+</body>
+</html>
