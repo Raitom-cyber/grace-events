@@ -12,7 +12,7 @@
   --sky-soft:#e3f4fc;
   --deep:#1b6694;       /* 文字・ボタン用の濃い空色 */
   --sun:#f27a1a;        /* graceのオレンジ（大きい文字・飾りだけ） */
-  --sun-ink:#b4530a;    /* オレンジの小さい文字用（読みやすい濃さ） */
+  --sun-ink:#a84908;    /* オレンジの小さい文字用（読みやすい濃さ） */
   --ink:#24394a;
   --paper:#fbfdff;
   --food:#fff0e0; --food-c:#c25f0e;
@@ -87,15 +87,15 @@ h1 .in{display:block;margin-top:8px;font-size:26px;color:var(--sun-ink)}
 .shop .motto{margin-top:4px;font-size:18px;font-weight:800;line-height:1.5;color:var(--deep)}
 .shop .small{margin-top:6px;font-size:16px;opacity:.85}
 .ico img{width:100%;height:100%;border-radius:50%;object-fit:cover;padding:3px}
-.artist{position:relative;margin-top:28px;padding:20px 18px;border-radius:24px;background:linear-gradient(160deg,#24394a,#1b6694);color:#fff}
-.artist .eyebrow{font-size:16px;font-weight:800;color:#ffd7b3}
+.artist{position:relative;margin-top:28px;padding:20px 18px;border-radius:24px;background:linear-gradient(160deg,#fff4e8,#e3f4fc);color:var(--ink);box-shadow:0 0 0 2px #f6c99c inset}
+.artist .eyebrow{font-size:16px;font-weight:800;color:var(--sun-ink)}
 .artist .row{display:flex;gap:14px;align-items:center;margin-top:8px}
-.artist img{flex:none;width:84px;height:84px;border-radius:50%;border:3px solid #ffd7b3;object-fit:cover}
-.artist h2{font-size:22px;line-height:1.3}
+.artist img{flex:none;width:84px;height:84px;border-radius:50%;border:3px solid var(--sun);object-fit:cover}
+.artist h2{font-size:22px;line-height:1.3;color:var(--deep)}
 .artist h2 small{display:block;font-size:16px;font-weight:700;opacity:.9}
 .artist p{margin-top:10px}
-.artist .time{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:16px;background:#fff;color:var(--deep);font-weight:800}
-.artist a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;background:#fff;color:var(--deep);font-weight:700;text-decoration:none}
+.artist .time{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:16px;background:var(--deep);color:#fff;font-weight:800;line-height:1.5}
+.artist a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;background:#fff;color:var(--deep);border:2px solid var(--deep);font-weight:700;text-decoration:none}
 .artist a svg{width:20px;height:20px}
 .shop .bio{margin-top:4px;font-size:16px;opacity:.85}
 .shop .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -108,6 +108,8 @@ footer{margin-top:32px;padding-top:20px;border-top:2px dotted #bfe3f5;font-size:
 footer .ig-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--deep)}
 footer .priv{margin-top:10px;padding:14px 16px;border-radius:16px;background:#f3f6f8}
 footer .priv b{display:block}
+footer .thanks{margin-top:24px;padding:18px 16px;border-radius:20px;background:linear-gradient(135deg,#fff4e8,#e3f4fc);text-align:center;font-size:18px;font-weight:800;line-height:1.6;color:var(--deep)}
+footer .thanks span{display:block;font-size:28px;color:var(--sun)}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 @media (min-width:480px){h1 .my{font-size:64px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -157,13 +159,13 @@ footer .priv b{display:block}
   <div id="list"></div>
 
   <section class="artist" aria-label="音楽の演奏">
-    <p class="eyebrow">境内で、生演奏</p>
+    <p class="eyebrow">♪ 音楽の演奏</p>
     <div class="row">
       <img src="logo/raitom_accoustic.jpg" alt="" width="84" height="84" loading="lazy">
       <h2>来十夢<small>RAITOM ／ アコギ弾き語り</small></h2>
     </div>
-    <p>アコギの弾き語りとギターソロ。洋楽のカバーやオリジナル曲を演奏します。気に入ったら、投げ銭でどうぞ。</p>
-    <span class="time" id="liveTime"></span><br>
+    <p>アコギの弾き語りとギターソロ。洋楽のカバーやオリジナル曲を演奏します。ふだんは堺のカフェバーを主戦場に、イベントやバー、カフェで弾いています。気に入ったら、投げ銭でどうぞ。</p>
+    <span class="time" id="liveTime">演奏の時間：13:30開始予定（当日の流れで、早ければ13:00に始まります）</span><br>
     <a id="artistIg" href="https://www.instagram.com/raitom_accoustic/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>来十夢のインスタを見る</a>
   </section>
 
@@ -176,8 +178,9 @@ footer .priv b{display:block}
     <a class="ig-link" id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>graceのインスタを見る</a>
     <div class="priv">
       <b>ちょっとだけ、お知らせ</b>
-      <p>このページを、どこから開いてくださったか（インスタ・会場のQRなど）を、次の会づくりの参考にさせてもらいます。お名前などの個人情報はいただきません。</p>
+      <p>このページやアンケートは、みなさんの声をお借りして、よりよいイベントにしていくための参考にさせていただきます。お名前などの個人情報は、集めませんし、いただきません。</p>
     </div>
+    <p class="thanks"><span aria-hidden="true">☀</span> 来てくださって、ありがとうございます。<br>みなさんと過ごす一日を、楽しみにしています。</p>
   </footer>
 </main>
 <script>
@@ -193,7 +196,7 @@ footer .priv b{display:block}
           bio＝インスタから拾った一行紹介 ／ tags＝小さい札（例：['子ども向け']）
           logo＝お店のマークの画像（このページと同じ場所の logo/ に置いた物）。空＝絵の印   */
 var POSTHOG_KEY = '';
-var LIVE_TIME = '';   // 演奏の時間（例：'11:00〜 ／ 13:30〜'）。空なら「当日、会場でお知らせします」
+var LIVE_TIME = '13:30開始予定（当日の流れで、早ければ13:00に始まります）';   // 演奏の時間（例：'11:00〜 ／ 13:30〜'）。空なら「当日、会場でお知らせします」
 var SHOPS = [
  {name:'みんなのgrace', cat:'host', motto:'みんなでつくる、みんなの陽だまり。', what:'メロン・野菜などの委託販売もしています', gift:'', cond:'', insta:'minnanograce', form:'', bio:'岸和田から、お店と人と音楽がつながる場をつくっています。', logo:'logo/minnanograce.jpg'},
  {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', bio:'「ずーっとやりたかった」たこ焼き屋さん。', logo:'logo/takopon0141.jpg'},
@@ -204,7 +207,7 @@ var SHOPS = [
  {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:'', bio:'元メーカーエステティシャンの、和泉大宮のプライベートサロン。', logo:'logo/salonmyprecious.jpg'},
  {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:'', bio:'米粉で、白砂糖を使わずに作るお菓子。和の心をぎゅっと。', logo:'logo/pyon2021.03.jpg'},
  {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', tags:['子ども向け']},
- {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'',                      form:'', bio:'岸和田のタコス屋さん。野菜たっぷりのタコライスも。', video:'https://www.youtube.com/watch?v=sQsa5dh3h4k'},
+ {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'donchan.s.tacoskishiwada', form:'', bio:'岸和田のタコス屋さん。テント販売やキッチンカーでも出店しています。', logo:'logo/donchan.s.tacoskishiwada.jpg', video:'https://www.youtube.com/watch?v=sQsa5dh3h4k'},
  {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', bio:'ココロとカラダのつながりを大切に。', logo:'logo/cocoro.tomoco.jpg'},
  {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', bio:'熊本の恵みをマルシェで。馬肉コロッケが人気。', logo:'logo/mio931014.jpg'},
  {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', bio:'国産小麦と自家製酵母。卵・乳を使わないベーグルとパン。', logo:'logo/ashitanopan_fufu.jpg'},
