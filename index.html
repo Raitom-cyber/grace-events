@@ -2,79 +2,163 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My grace in 光攝寺 12/20 お店一覧</title>
-<meta name="description" content="12月20日（日）My grace in 光攝寺 に出ているお店の一覧です。">
+<meta name="description" content="12月20日（日）My grace in 光攝寺。マルシェに出ているお店の一覧です。">
+<meta name="theme-color" content="#3bb4ec">
 <style>
+:root{
+  --sky:#3bb4ec;        /* graceの空色（マークの丸） */
+  --sky-soft:#e3f4fc;
+  --deep:#1b6694;       /* 文字・ボタン用の濃い空色 */
+  --sun:#f27a1a;        /* graceのオレンジ（大きい文字・飾りだけ） */
+  --sun-ink:#b4530a;    /* オレンジの小さい文字用（読みやすい濃さ） */
+  --ink:#24394a;
+  --paper:#fbfdff;
+  --food:#fff0e0; --food-c:#c25f0e;
+  --care:#f1ecfb; --care-c:#8a6fd6;
+  --goods:#e5f6ee; --goods-c:#23855b;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.7;background:#f3f9fd;color:#1f3442;min-height:100vh}
-main{max-width:560px;margin:0 auto;padding:0 16px 48px}
-header{padding:28px 0 8px;text-align:center}
-.date{display:inline-block;padding:2px 12px;border-radius:999px;background:#1d6a99;color:#fff;font-weight:700;font-size:15px}
-h1{font-size:30px;font-weight:800;line-height:1.3;margin-top:10px;color:#1d6a99}
-.lead{margin-top:6px}
-.gift{margin:20px 0;padding:16px;background:#fff;border:3px dashed #4aa8de;border-radius:18px}
-.gift b{display:block;font-size:19px;line-height:1.4}
-.gift p{margin-top:6px;font-size:16px}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
-.cats button{min-height:44px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;border:2px solid #4aa8de;border-radius:999px;background:#fff;color:#1d6a99}
-.cats button[aria-pressed=true]{background:#1d6a99;border-color:#1d6a99;color:#fff}
-.shop{padding:14px 16px;margin-bottom:12px;background:#fff;border-radius:16px;border-left:8px solid var(--c)}
-.shop h2{font-size:19px;line-height:1.35}
+body{font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.75;color:var(--ink);background:var(--paper);min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:0 16px 56px}
+
+/* ---------- 上の飾り：旗と空色のお日さま ---------- */
+.hero{position:relative;overflow:hidden;padding:0 20px 28px;text-align:center;
+  background:
+    radial-gradient(circle at 12% 30%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 55%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 40% 80%,#fff 0 1.5px,transparent 2.5px),
+    linear-gradient(#d8effa,#eef8fd 70%,var(--paper));
+  background-size:90px 90px,120px 120px,70px 70px,auto}
+.sunball{position:absolute;width:200px;height:200px;border-radius:50%;background:var(--sky);opacity:.85;top:-110px;right:-80px}
+.flags{position:relative;display:block;width:100%;height:58px;margin:0 auto 6px;max-width:560px}
+.flags path.f{transform-origin:top center;animation:sway 3.6s ease-in-out 1}
+@keyframes sway{0%{transform:translateY(-14px);opacity:0}60%{transform:translateY(2px);opacity:1}100%{transform:none}}
+.hero-in{position:relative;max-width:560px;margin:0 auto}
+.stamp{display:inline-flex;align-items:center;gap:8px;padding:4px 16px 4px 6px;border-radius:999px;background:#fff;color:var(--deep);font-weight:800;font-size:16px;box-shadow:0 2px 0 #bfe3f5}
+.stamp i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#fff;font-style:normal;font-size:16px}
+h1{margin-top:14px;line-height:1.05;color:var(--deep);font-weight:800;letter-spacing:.01em}
+h1 .my{display:block;font-size:56px}
+h1 .in{display:block;margin-top:8px;font-size:26px;color:var(--sun-ink)}
+.season{margin-top:12px;font-size:18px;font-weight:700}
+.lead{margin-top:4px}
+
+/* ---------- 特典：切り取りチケット ---------- */
+.ticket{position:relative;margin:4px 0 26px;border-radius:20px;background:#fff7ef;border:2px solid #f6b27a}
+.ticket::before,.ticket::after{content:"";box-sizing:border-box;position:absolute;top:var(--cut,86px);width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--paper);border:2px solid #f6b27a}
+.ticket::before{left:-14px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-14px;clip-path:inset(0 50% 0 0)}
+.stub{display:flex;align-items:baseline;justify-content:center;gap:6px;height:86px;padding-top:10px;border-bottom:2px dashed #f6b27a;color:var(--sun-ink);line-height:1}
+.stub b{font-size:56px;font-weight:800;color:#c4580a;letter-spacing:.02em}
+.stub span{font-size:22px;font-weight:800}
+.tk-body{padding:14px 18px 16px}
+.tk-body h2{font-size:18px;line-height:1.45;color:var(--ink)}
+.tk-body p{margin-top:6px;font-size:16px}
+
+/* ---------- 分類（上にくっつく） ---------- */
+.cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -16px 14px;padding:10px 16px;background:rgba(251,253,255,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cats button{min-height:44px;padding:4px 10px;line-height:1.3;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:2px solid #bfe3f5;border-radius:999px;background:#fff;color:var(--deep)}
+.cats button small{font-size:16px;margin-left:4px}
+.cats button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+
+/* ---------- お店 ---------- */
+.shop{position:relative;padding:16px 16px 16px 76px;margin-bottom:12px;border-radius:20px;background:var(--bg)}
+.ico{position:absolute;left:14px;top:16px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--c);box-shadow:0 0 0 3px var(--c) inset}
+.ico svg{width:26px;height:26px}
+.kind{font-size:16px;font-weight:800;color:var(--ink);opacity:.75}
+.shop h3{font-size:20px;line-height:1.35}
 .shop .what{margin-top:2px}
-.shop .note{margin-top:6px;font-size:16px;font-weight:700;color:#c2410c}
-.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.shop .note{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:8px;background:#fff;font-size:16px;font-weight:700;color:var(--sun-ink)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .btns:empty{display:none}
-.btns a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-size:16px;font-weight:700;text-decoration:none;flex:1 1 140px;text-align:center;border-radius:12px}
-.btns .sv{background:#1d6a99;color:#fff}
-.btns .ig{background:#fff;color:#1d6a99;border:2px solid #9fd0ee}
-.extra{margin-top:24px;padding:16px;background:#e2f2fb;border-radius:16px}
-.extra h2{font-size:18px}
-footer{margin-top:28px;font-size:16px}
-footer a{font-weight:700;color:#1d6a99}
-:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btns a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;font-size:16px;font-weight:700;text-decoration:none;flex:1 1 150px;border-radius:999px}
+.btns svg{width:20px;height:20px;flex:none}
+.btns .sv{background:var(--deep);color:#fff}
+.btns .ig{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+.shop .tag{position:absolute;top:-10px;right:14px;padding:2px 10px;border-radius:999px;background:var(--sun-ink);color:#fff;font-size:16px;font-weight:800;line-height:1.5}
+.shop .off{display:inline-block;margin-top:8px;font-size:16px;color:var(--ink);opacity:.8}
+
+/* ---------- お店のほかに ---------- */
+.also{margin-top:28px;display:grid;gap:12px}
+.also div{padding:16px;border-radius:20px;background:var(--sky-soft)}
+.also h2{font-size:18px;color:var(--deep)}
+
+footer{margin-top:32px;padding-top:20px;border-top:2px dotted #bfe3f5;font-size:16px}
+footer .ig-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--deep)}
+footer .priv{margin-top:10px;padding:14px 16px;border-radius:16px;background:#f3f6f8}
+footer .priv b{display:block}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (min-width:480px){h1 .my{font-size:64px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <span class="date">12月20日（日）光攝寺</span>
-    <h1>My grace in 光攝寺</h1>
-    <p class="lead">きょう出ているお店の一覧です。気になるお店を見つけてね。</p>
-  </header>
+<header class="hero">
+  <div class="sunball" aria-hidden="true"></div>
+  <svg class="flags" viewBox="0 0 560 58" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+    <path d="M0 6 Q280 34 560 6" fill="none" stroke="#9fcfe8" stroke-width="2"/>
+    <path class="f" d="M20 9 l26 4 -15 26z" fill="#3bb4ec"/>
+    <path class="f" d="M70 15 l27 3 -15 27z" fill="#f27a1a" style="animation-delay:.08s"/>
+    <path class="f" d="M122 19 l27 2 -14 28z" fill="#8fd6b7" style="animation-delay:.16s"/>
+    <path class="f" d="M175 22 l27 1 -14 28z" fill="#c9b8f0" style="animation-delay:.24s"/>
+    <path class="f" d="M228 23 l28 0 -14 28z" fill="#3bb4ec" style="animation-delay:.32s"/>
+    <path class="f" d="M282 23 l28 0 -14 28z" fill="#ffc98f" style="animation-delay:.4s"/>
+    <path class="f" d="M336 22 l27 -1 -13 28z" fill="#f27a1a" style="animation-delay:.48s"/>
+    <path class="f" d="M389 20 l27 -2 -13 28z" fill="#8fd6b7" style="animation-delay:.56s"/>
+    <path class="f" d="M442 16 l27 -3 -12 27z" fill="#ffffff" style="animation-delay:.64s"/>
+    <path class="f" d="M494 11 l26 -4 -11 26z" fill="#c9b8f0" style="animation-delay:.72s"/>
+  </svg>
+  <div class="hero-in">
+    <span class="stamp"><i aria-hidden="true">♪</i>12月20日（日）光攝寺</span>
+    <h1><span class="my">My grace</span><span class="in">in 光攝寺</span></h1>
+    <p class="season"><span id="total">16</span>のお店が集まる、12月のマルシェ</p>
+    <p class="lead">食べて、ほっとして、お気に入りを見つけてね。</p>
+  </div>
+</header>
 
-  <section class="gift" aria-label="アンケートの特典">
-    <b>アンケートをしているお店で答えると、そのお店で100円引き</b>
-    <p>500円以上のお買い上げで使えます。先着100人まで。アンケートは各お店に置いてあるQRから、お店の前で答えて、送った画面をお店の人に見せてください。</p>
+<main>
+  <section class="ticket" aria-label="アンケートの特典">
+    <div class="stub"><b>100</b><span>円引き</span></div>
+    <div class="tk-body">
+      <h2>アンケートをしているお店で答えると、そのお店で使えます</h2>
+      <p>1つのお店で500円以上お買い上げのとき。会場全体で先着100人まで。お店に置いてあるQRから答えて、送った画面をお店の人に見せてください。</p>
+    </div>
   </section>
 
-  <div class="cats" role="group" aria-label="お店の種類">
-    <button type="button" data-cat="all" aria-pressed="true">すべて</button>
-    <button type="button" data-cat="food" aria-pressed="false">食べる・飲む</button>
-    <button type="button" data-cat="care" aria-pressed="false">癒し・占い</button>
-    <button type="button" data-cat="goods" aria-pressed="false">物・雑貨・子ども</button>
+  <div class="cats" role="group" aria-label="お店の種類でしぼる">
+    <button type="button" data-cat="all" aria-pressed="true">すべて<small></small></button>
+    <button type="button" data-cat="food" aria-pressed="false">食べる・飲む<small></small></button>
+    <button type="button" data-cat="care" aria-pressed="false">癒し・占い<small></small></button>
+    <button type="button" data-cat="goods" aria-pressed="false">物・雑貨・子ども<small></small></button>
   </div>
 
+  <h2 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">お店の一覧</h2>
   <div id="list"></div>
 
-  <section class="extra">
-    <h2>お店のほかに</h2>
-    <p>来十夢（RAITOM）の演奏があります。気に入ったら投げ銭でどうぞ。お子さまの手形アートのブースもあります。</p>
+  <section class="also" aria-label="お店のほかに">
+    <div><h2>音楽の演奏</h2><p>来十夢（RAITOM）の演奏があります。気に入ったら投げ銭でどうぞ。</p></div>
+    <div><h2>お子さまの手形アート</h2><p>小さな手で、冬の思い出づくり。ブースに来てね。</p></div>
   </section>
 
   <footer>
-    <p>主催：みんなのgrace　<a id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener">graceのインスタを見る</a></p>
-    <p style="margin-top:8px">このページは、見られた回数・押されたボタンなど、だれか分からない情報だけを数えています。お名前などは集めません。</p>
+    <p>主催：みんなのgrace</p>
+    <a class="ig-link" id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>graceのインスタを見る</a>
+    <div class="priv">
+      <b>このページで数えていること</b>
+      <p>お名前などの個人情報は集めません。数えるのは、見られた回数や、どこからこのページに来たか（どこで知ったか）だけ。次のマルシェづくりの参考にします。</p>
+    </div>
   </footer>
 </main>
 <script>
 /* ===== 直すのはここだけ =====
    POSTHOG_KEY：PostHogのプロジェクトキー（phc_で始まる）。空なら何も読み込まない＝外への通信0
-   SHOPS：1店1行。cat＝food（食べる・飲む）/ care（癒し・占い）/ goods（物・雑貨）
+   SHOPS：1店1行。cat＝food（食べる・飲む）/ care（癒し・占い）/ goods（物・雑貨・子ども）
           gift 空＝100円引き ／ cond 空＝500円以上のお買い上げで ／ cond '-'＝条件なし
-          insta 空＝インスタのボタンを出さない ／ form 空＝アンケートのボタンを出さない   */
+          insta＝インスタのID（@やURLでもよい）。空＝ボタンを出さない
+          form＝アンケートのURL（https:// で始まる物だけ使う）。空＝ボタンを出さない
+          survey:'no'＝アンケートに参加しない店（「特典の対象外」と出す）   */
 var POSTHOG_KEY = '';
 var SHOPS = [
  {name:'運営ブース（grace）',      cat:'goods', what:'メロン・野菜などの委託販売',                 gift:'', cond:'',  insta:'minnanograce',          form:''},
@@ -85,7 +169,7 @@ var SHOPS = [
  {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:''},
  {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:''},
  {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:''},
- {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'', insta:'fukumotoshoten0113', form:''},
+ {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', survey:'no'},
  {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'',                      form:''},
  {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:''},
  {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:''},
@@ -96,7 +180,16 @@ var SHOPS = [
 ];
 /* ===== ここまで ===== */
 
-var COL = {food:'#f59e0b', care:'#a78bfa', goods:'#34d399'};
+var CAT = {
+  food:  {bg:'var(--food)',  c:'var(--food-c)',  label:'食べる・飲む',
+          svg:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/>'},
+  care:  {bg:'var(--care)',  c:'var(--care-c)',  label:'癒し・占い',
+          svg:'<path d="M12 3l2.2 5.6L20 9.5l-4.5 3.8L17 19l-5-3.2L7 19l1.5-5.7L4 9.5l5.8-.9z"/>'},
+  goods: {bg:'var(--goods)', c:'var(--goods-c)', label:'物・雑貨・子ども',
+          svg:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'}
+};
+var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+var PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
 
 function track(ev, props){ try { if (window.posthog && POSTHOG_KEY) window.posthog.capture(ev, props); } catch (e) {} }
 
@@ -108,7 +201,7 @@ if (POSTHOG_KEY) { try {
     disable_session_recording: true,        // 録画しない
     disable_surveys: true,
     autocapture: false,                     // 決めたボタンだけ数える
-    capture_pageview: true,
+    capture_pageview: true,                 // 見られた回数と、どこから来たか（QR・インスタなど）
     capture_pageleave: true,
     person_profiles: 'identified_only'
   });
@@ -116,32 +209,46 @@ if (POSTHOG_KEY) { try {
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
+function formUrl(s){ var u = String(s.form || '').trim(); if (!u) return ''; try { var x = new URL(u); return (x.protocol === 'https:' && x.hostname) ? x.href : ''; } catch (e) { return ''; } }
+function igId(s){ var v = String(s.insta || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').split(/[/?#]/)[0]; return (/^[A-Za-z0-9._]{1,30}$/.test(v) && /[A-Za-z0-9_]/.test(v)) ? v : ''; }
+
 function draw(cat){
   var h = '';
   SHOPS.forEach(function(s, i){
     if (cat !== 'all' && s.cat !== cat) return;
-    var note = '';
-    if (s.form) {
+    var k = CAT[s.cat], note = '', form = s.survey === 'no' ? '' : formUrl(s), ig = igId(s);
+    if (form) {
       var gift = s.gift || '100円引き';
       var cond = s.cond === '-' ? '' : (s.cond || '500円以上のお買い上げで');
       note = 'アンケートの特典：' + (cond ? cond + ' ' : '') + gift;
     }
-    h += '<article class="shop" style="--c:' + COL[s.cat] + '">' +
-         '<h2>' + esc(s.name) + '</h2><p class="what">' + esc(s.what) + '</p>' +
+    h += '<article class="shop" style="--bg:' + k.bg + ';--c:' + k.c + '">' +
+         '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + k.svg + '</svg></span>' +
+         (form ? '<span class="tag">アンケート特典あり</span>' : '') +
+         '<p class="kind">' + k.label + '</p>' +
+         '<h3>' + esc(s.name) + '</h3><p class="what">' + esc(s.what) + '</p>' +
          (note ? '<p class="note">' + esc(note) + '</p>' : '') +
+         (s.survey === 'no' ? '<p class="off">このお店はアンケートの特典の対象外です</p>' : '') +
          '<div class="btns">' +
-         (s.form ? '<a class="sv" data-i="' + i + '" href="' + esc(s.form) + '" target="_blank" rel="noopener">アンケートに答える</a>' : '') +
-         (s.insta ? '<a class="ig" data-i="' + i + '" href="https://www.instagram.com/' + encodeURIComponent(s.insta) + '/" target="_blank" rel="noopener">インスタを見る</a>' : '') +
+         (form ? '<a class="sv" data-i="' + i + '" href="' + esc(form) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + 'のアンケートに答える">' + PEN + 'アンケートに答える</a>' : '') +
+         (ig ? '<a class="ig" data-i="' + i + '" href="https://www.instagram.com/' + ig + '/" target="_blank" rel="noopener" aria-label="' + esc(s.name) + 'のインスタを見る">' + IG + 'インスタを見る</a>' : '') +
          '</div></article>';
   });
   document.getElementById('list').innerHTML = h;
 }
 
-document.querySelectorAll('.cats button').forEach(function(b){
+document.getElementById('total').textContent = SHOPS.length;
+var btns = document.querySelectorAll('.cats button');
+btns.forEach(function(b){
+  var c = b.dataset.cat;
+  b.querySelector('small').textContent = SHOPS.filter(function(s){ return c === 'all' || s.cat === c; }).length;
   b.addEventListener('click', function(){
-    document.querySelectorAll('.cats button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    draw(b.dataset.cat);
-    track('cat_click', {cat: b.dataset.cat});
+    btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    draw(c);
+    var list = document.getElementById('list');
+    var bar = document.querySelector('.cats').getBoundingClientRect().bottom;
+    if (list.getBoundingClientRect().top < bar) window.scrollTo(0, window.pageYOffset + list.getBoundingClientRect().top - bar - 8);
+    track('cat_click', {cat: c});
   });
 });
 document.getElementById('list').addEventListener('click', function(e){
