@@ -64,8 +64,8 @@ h1 .in{display:block;margin-top:8px;font-size:26px;color:var(--sun-ink)}
 .cats button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 
 /* ---------- お店 ---------- */
-.shop{position:relative;padding:16px 16px 16px 76px;margin-bottom:12px;border-radius:20px;background:var(--bg)}
-.ico{position:absolute;left:14px;top:16px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--c);box-shadow:0 0 0 3px var(--c) inset}
+.shop{position:relative;padding:16px 16px 16px 84px;margin-bottom:12px;border-radius:20px;background:var(--bg)}
+.ico{position:absolute;left:14px;top:16px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--c);box-shadow:0 0 0 3px var(--c) inset}
 .ico svg{width:26px;height:26px}
 .kind{font-size:16px;font-weight:800;color:var(--ink);opacity:.75}
 .shop h3{font-size:20px;line-height:1.35}
@@ -81,6 +81,12 @@ h1 .in{display:block;margin-top:8px;font-size:26px;color:var(--sun-ink)}
 .shop .off{display:inline-block;margin-top:8px;font-size:16px;color:var(--ink);opacity:.8}
 
 /* ---------- お店のほかに ---------- */
+.shop.host{padding:20px 18px 18px 90px;background:linear-gradient(135deg,#d6effb,#fff3e6);box-shadow:0 0 0 2px #bfe3f5 inset}
+.shop.host .ico{left:16px;top:20px;width:60px;height:60px;color:var(--sun-ink);box-shadow:0 0 0 3px var(--sky) inset}
+.shop.host .kind{color:var(--deep);opacity:1}
+.shop .motto{margin-top:4px;font-size:18px;font-weight:800;line-height:1.5;color:var(--deep)}
+.shop .small{margin-top:6px;font-size:16px;opacity:.85}
+.ico img{width:100%;height:100%;border-radius:50%;object-fit:cover;padding:3px}
 .also{margin-top:28px;display:grid;gap:12px}
 .also div{padding:16px;border-radius:20px;background:var(--sky-soft)}
 .also h2{font-size:18px;color:var(--deep)}
@@ -146,8 +152,8 @@ footer .priv b{display:block}
     <p>主催：みんなのgrace</p>
     <a class="ig-link" id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>graceのインスタを見る</a>
     <div class="priv">
-      <b>このページで数えていること</b>
-      <p>お名前などの個人情報は集めません。数えるのは、見られた回数や、どこからこのページに来たか（どこで知ったか）だけ。次のマルシェづくりの参考にします。</p>
+      <b>ちょっとだけ、お知らせ</b>
+      <p>このページを、どこから開いてくださったか（インスタ・会場のQRなど）を、次の会づくりの参考にさせてもらいます。お名前などの個人情報はいただきません。</p>
     </div>
   </footer>
 </main>
@@ -158,22 +164,24 @@ footer .priv b{display:block}
           gift 空＝100円引き ／ cond 空＝500円以上のお買い上げで ／ cond '-'＝条件なし
           insta＝インスタのID（@やURLでもよい）。空＝ボタンを出さない
           form＝アンケートのURL（https:// で始まる物だけ使う）。空＝ボタンを出さない
-          survey:'no'＝アンケートに参加しない店（「特典の対象外」と出す）   */
+          survey:'no'＝アンケートに参加しない店（「特典の対象外」と出す）
+          cat:'host'＝運営ブース。どの分類で絞っても一番上に出る ／ motto＝ひとこと
+          logo＝お店のマークの画像（このページと同じ場所の logo/ に置いた物）。空＝絵の印   */
 var POSTHOG_KEY = '';
 var SHOPS = [
- {name:'運営ブース（grace）',      cat:'goods', what:'メロン・野菜などの委託販売',                 gift:'', cond:'',  insta:'minnanograce',          form:''},
- {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:''},
- {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:''},
- {name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:''},
- {name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:''},
- {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:''},
- {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:''},
- {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:''},
- {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', survey:'no'},
+ {name:'みんなのgrace', cat:'host', motto:'みんなでつくる、みんなの陽だまり。', what:'メロン・野菜などの委託販売もしています', gift:'', cond:'', insta:'minnanograce', form:'', logo:'logo/minnanograce.jpg'},
+ {name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', logo:'logo/takopon0141.jpg'},
+ {name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:'', logo:'logo/sayu.ear.pro.osaka.jpg'},
+ {name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:'', logo:'logo/ayazuki_handmade.jpg'},
+ {name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:'', logo:'logo/fukufukudou33.jpg'},
+ {name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:'', logo:'logo/rabbitcoffee_isao.jpg'},
+ {name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:'', logo:'logo/salonmyprecious.jpg'},
+ {name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:'', logo:'logo/pyon2021.03.jpg'},
+ {name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', survey:'no'},
  {name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'',                      form:''},
- {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:''},
- {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:''},
- {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:''},
+ {name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', logo:'logo/cocoro.tomoco.jpg'},
+ {name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', logo:'logo/mio931014.jpg'},
+ {name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', logo:'logo/ashitanopan_fufu.jpg'},
  {name:'fiore フィオーレ',          cat:'goods', what:'招福お正月飾り・小物・アクセサリー',         gift:'', cond:'',  insta:'',                      form:''},
  {name:'占星術師メーテル',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
  {name:'三結',                      cat:'goods', what:'（内容は確認中）',                           gift:'', cond:'',  insta:'',                      form:''}
@@ -185,6 +193,8 @@ var CAT = {
           svg:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/>'},
   care:  {bg:'var(--care)',  c:'var(--care-c)',  label:'癒し・占い',
           svg:'<path d="M12 3l2.2 5.6L20 9.5l-4.5 3.8L17 19l-5-3.2L7 19l1.5-5.7L4 9.5l5.8-.9z"/>'},
+  host:  {bg:'', c:'', label:'運営ブース（食べ物も雑貨も、なんでも）',
+          svg:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'},
   goods: {bg:'var(--goods)', c:'var(--goods-c)', label:'物・雑貨・子ども',
           svg:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'}
 };
@@ -215,18 +225,20 @@ function igId(s){ var v = String(s.insta || '').trim().replace(/^@/, '').replace
 function draw(cat){
   var h = '';
   SHOPS.forEach(function(s, i){
-    if (cat !== 'all' && s.cat !== cat) return;
+    if (cat !== 'all' && s.cat !== cat && s.cat !== 'host') return;
     var k = CAT[s.cat], note = '', form = s.survey === 'no' ? '' : formUrl(s), ig = igId(s);
     if (form) {
       var gift = s.gift || '100円引き';
       var cond = s.cond === '-' ? '' : (s.cond || '500円以上のお買い上げで');
       note = 'アンケートの特典：' + (cond ? cond + ' ' : '') + gift;
     }
-    h += '<article class="shop" style="--bg:' + k.bg + ';--c:' + k.c + '">' +
-         '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + k.svg + '</svg></span>' +
+    var logo = /^logo\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(s.logo || '') ? s.logo : '';
+    h += '<article class="shop' + (s.cat === 'host' ? ' host' : '') + '"' + (s.cat === 'host' ? '' : ' style="--bg:' + k.bg + ';--c:' + k.c + '"') + '>' +
+         '<span class="ico" aria-hidden="true">' + (logo ? '<img src="' + logo + '" alt="" loading="lazy" width="48" height="48">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + k.svg + '</svg>') + '</span>' +
          (form ? '<span class="tag">アンケート特典あり</span>' : '') +
          '<p class="kind">' + k.label + '</p>' +
-         '<h3>' + esc(s.name) + '</h3><p class="what">' + esc(s.what) + '</p>' +
+         '<h3>' + esc(s.name) + '</h3>' +
+         (s.motto ? '<p class="motto">' + esc(s.motto) + '</p><p class="small">' + esc(s.what) + '</p>' : '<p class="what">' + esc(s.what) + '</p>') +
          (note ? '<p class="note">' + esc(note) + '</p>' : '') +
          (s.survey === 'no' ? '<p class="off">このお店はアンケートの特典の対象外です</p>' : '') +
          '<div class="btns">' +
