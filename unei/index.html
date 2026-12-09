@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>grace 12/20 運営用まとめ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしい手作りマルシェの案内。運営仲間に「これで良い？」と見せる
+   IDEA: 会場の掲示板。POPが番号順に貼られていて、手に取って試せる
+   PICTURE: 一番上に「QR → 答える → クーポン → 正の字 → 集計」の流れを大きく
+   COLOUR and TYPE: grace の空色 #1f8fc4 と オレンジ #e0701a、生成りの地。Zen Maru Gothic
+   LAYOUT: 流れ → 18店のカード → 画面の見本 → 困った時 → マップ → 案内文 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14191d);--card:light-dark(#fff,#1d252b);--ink:light-dark(#1d2a33,#eef3f6);--mute:light-dark(#5b6770,#a9b6bf);--sky:#1f8fc4;--sky2:light-dark(#e3f3fb,#16303f);--org:#e0701a;--org2:light-dark(#fff0e2,#3a2615);--line:light-dark(#e3ddd0,#2c363d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 10px;text-wrap:balance;font-weight:900}
+h2{font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:0 0 14px;font-weight:900}
+p{margin:0 0 10px;max-width:70ch}
+.hero{background:var(--sky);color:#fff}
+.hero .lead{font-size:17px;opacity:.95}
+.note{display:inline-block;background:#fff;color:var(--sky);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px;counter-reset:s}
+.st{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);border-radius:18px;padding:16px 14px;position:relative}
+.st b{display:block;font-size:18px;line-height:1.3;margin:8px 0 4px}
+.st span{font-size:14px;opacity:.92;line-height:1.5;display:block}
+.st i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--sky);font-weight:900;font-size:20px}
+.st.money{background:var(--org);border-color:var(--org)}
+.st.money i{color:var(--org)}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}.st.money{grid-column:1/-1}}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(320px,100%)}
+.tools small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.shop{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shop .top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sky2);color:var(--sky);font-weight:900;display:grid;place-items:center}
+.nm{font-weight:700;line-height:1.35}
+.shop a.pic{border:0;padding:0;background:var(--sky2);cursor:zoom-in;display:block}
+.shop img{display:block;width:100%;height:auto;aspect-ratio:210/297;object-fit:cover}
+.go{margin:12px 14px 14px;display:block;text-align:center;background:var(--org);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:11px 10px;min-height:44px}
+.go:focus-visible,.shop a.pic:focus-visible,.copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.empty{color:var(--mute);padding:20px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.phone{background:var(--card);border:3px solid var(--sky);border-radius:28px;padding:22px 20px;max-width:360px;white-space:pre-line;line-height:1.7;font-size:15px}
+.phone .t{color:var(--org);font-weight:900;font-size:18px}
+.phone .rule{border-top:2px solid var(--ink);margin:6px 0}
+.big{font-size:20px;font-weight:900}
+ul.pts{padding-left:1.2em;margin:0}ul.pts li{margin-bottom:8px}
+.alt{background:var(--sky2)}
+.shot{width:100%;height:auto;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:block}
+.txt{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;font-size:15px;line-height:1.75;max-height:520px;overflow:auto}
+.copy{font:inherit;font-weight:700;background:var(--sky);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;margin-bottom:10px}
+.ok{color:var(--sky);font-weight:700;margin-left:8px}
+footer{color:var(--mute);font-size:14px}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);background:var(--card)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{display:block;width:100%;height:auto}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px}
+dialog button{font:inherit;border:0;background:var(--sky2);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop .top{padding:10px;gap:8px}.no{width:30px;height:30px;font-size:14px}.nm{font-size:14px}.go{margin:10px;font-size:14px;padding:10px 6px}.nav a{font-size:13px;padding:6px 11px}}
+@media(prefers-reduced-motion:no-preference){.shop{transition:transform .2s}.shop:hover{transform:translateY(-3px)}}
+</style></head><body>
+
+<header class="band hero"><div class="wrap">
+<h1>12/20 grace　運営用まとめ</h1>
+<p class="lead">運営のみなさん向けのページです。このページ1つで、<b>受付に置くQR・18店のPOP・当日困った時の一覧・会場マップ</b>が見られます。各店のボタンから、ためしにアンケートに入ってみてもOKです（送信もOK・12/18まで。ためしの答えは12/19に全部消します）。</p>
+<span class="note">集計表は運営だけが見ます。このページにお客さんの情報は入っていません</span>
+<div class="flow">
+<div class="st"><i>1</i><b>QRを読む</b><span>お店のPOPのQRを、スマホのカメラで</span></div>
+<div class="st"><i>2</i><b>30秒で答える</b><span>★の3つだけでOK。名前・連絡先はなくてOK</span></div>
+<div class="st"><i>3</i><b>クーポンが出る</b><span>「○○専用クーポン」の画面をお店の人に見せる</span></div>
+<div class="st"><i>4</i><b>正の字で1つ</b><span>500円以上なら100円引き。お店は正の字で数える</span></div>
+<div class="st money"><i>¥</i><b>集計と補填</b><span>答えは運営の集計表へ自動で。補填は「アンケートの数」と「正の字」の少ないほう×100円（全店合わせて先着100人）</span></div>
+</div>
+<nav class="nav"><a href="#uketsuke">受付に置くQR</a><a href="#shops">18店のPOP</a><a href="#screen">出る画面</a><a href="#trouble">困った時</a><a href="#map">会場マップ</a></nav>
+</div></header>
+
+<section class="band" id="uketsuke"><div class="wrap two">
+<div>
+<h2>① 受付（入口）に置くQR</h2>
+<p>運営ブース・受付の目の前に置く1枚です。お客さんがスマホで読むと、<b>全部のお店の紹介と、会場マップ（どこに何があるか）</b>が見られます。</p>
+<p>A4で印刷して貼ってください。</p>
+<a class="go" style="display:inline-block;margin:6px 0 0;padding:11px 18px" href="https://raitom-cyber.github.io/grace-events/" target="_blank" rel="noopener">お客さんが見るページを開いてみる</a>
+</div>
+<img class="shot" src="uketsuke.jpg" alt="受付に置くQRのPOP。読むとお店一覧と会場マップが見られる" loading="lazy">
+</div></section>
+
+<section class="band" id="shops"><div class="wrap">
+<h2>② 18店のPOP（お店ごとのQR）</h2>
+<p><b>お店ごとにQRを分けているのは、アンケートを取りやすくするためです。</b>どのお店で答えてくれたかが自動で分かるので、お店ごとの数や「どこから来た・何歳くらい」をまとめやすく、特典（100円引き）の数もお店ごとに合わせられます。</p>
+<p>三角に折ってテーブルに立てる形です（運営ブース → 1番から順に並んでいます）。</p>
+<div class="tools"><input id="q" type="search" placeholder="お店の名前でさがす" aria-label="お店の名前でさがす"><small>POPをタップすると大きく見られます</small></div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="none" hidden>その名前のお店は見つかりません。</p>
+<p style="margin-top:14px;color:var(--mute);font-size:14px">12番（お子さまの手形アート）と20番（来十夢の演奏）はアンケートなしです。テーブルに立てる三角のPOPも、同じQRで18店分あります。</p>
+</div></section>
+
+<section class="band alt" id="screen"><div class="wrap two">
+<div>
+<h2>③ 送信すると出る画面</h2>
+<ul class="pts">
+<li>全店同じ質問です（お店の名前だけちがいます）。<b>★の3つ</b>（どこから・年代・今日はどうだったか）だけ答えればOK。</li>
+<li>お名前・メールは書かなくてOK。書いてもらった時も運営だけが持ち、お店には渡しません。</li>
+<li>お店の方は、<b>送信した直後のこの画面</b>を見て、500円以上なら100円引き → 正の字で1つ。前に撮った画面（スクショ）は使えません。</li>
+<li>運営が特典を締めた後に送信した人には、この画面のかわりに「本日のアンケート特典は終了しました」が出ます。上限に来ても自動では止まらないので、締めるのは運営の判断です。正の字の数は、お昼ごろと終わりに運営が聞きに行きます。</li>
+</ul>
+</div>
+<div class="phone"><span class="t">🎫 grace クーポン</span><div class="rule"></div>　【お店の名前】専用
+　500円以上お買い上げの方
+　<span class="big">100円引き</span><div class="rule"></div>👉 この画面を【お店の名前】のお店の人に見せてください（1人1回）
+※ほかのお店では使えません。前に撮った画面（スクショ）も使えません。
+
+ありがとうございました！
+📣 次のgraceのお知らせはインスタで</div>
+</div></section>
+
+<section class="band" id="trouble"><div class="wrap">
+<h2>④ 当日、困った時の一覧</h2>
+<p>基本的には起きませんが、もし起きた時の対処です。出店者さんにも同じ一覧をお渡しする予定です。お客さんは自分のスマホの電波で答えるので、会場のWi‑Fiは要りません。電波が弱い時用に、紙の予備アンケートも運営ブースに置きます。</p>
+<img class="shot" src="trouble.jpg" alt="当日困った時の一覧の表。QRが開かない、最後の画面が出ない、電波が弱いなどの対処" loading="lazy">
+</div></section>
+
+<section class="band alt" id="map"><div class="wrap two">
+<div><h2>⑤ 会場マップ（ご参考に）</h2><p>全員のブースの番号と名前が入っています。POPの番号と同じです。</p></div>
+<img class="shot" src="map.jpg" alt="会場マップ。境内1〜8、本堂9〜14、室内②15〜19、本堂の前20" loading="lazy">
+</div></section>
+
+
+
+<footer class="band"><div class="wrap">みんなのgrace 12/20 My grace in 光攝寺　／　アンケート担当：来十夢（RAITOM）田中</div></footer>
+
+<dialog id="dlg"><div class="bar"><b id="dlgT"></b><button type="button" id="dlgX">閉じる</button></div><img id="dlgI" alt=""></dialog>
+
+<script>
+{
+const SHOPS = [{"no": 8, "name": "運営ブース（grace）", "url": "https://forms.gle/rnheTeRLa4ftmUB38", "img": "pop/08.jpg"}, {"no": 1, "name": "どんぐりキッチン", "url": "https://forms.gle/H6L93wq2t4ruCrkx5", "img": "pop/01.jpg"}, {"no": 2, "name": "あしたのぱん fufu", "url": "https://forms.gle/Yx1kh78SGmZNDH8R9", "img": "pop/02.jpg"}, {"no": 3, "name": "京櫻", "url": "https://forms.gle/JWYT5S2D81B2Tmv17", "img": "pop/03.jpg"}, {"no": 4, "name": "ふくふく堂", "url": "https://forms.gle/2m13XzQZZCTQ26Ph8", "img": "pop/04.jpg"}, {"no": 5, "name": "rabbit coffee", "url": "https://forms.gle/Amt3PxXqtovP7AJ29", "img": "pop/05.jpg"}, {"no": 6, "name": "Donchan's Tacos", "url": "https://forms.gle/q7PbbA3yTXW4Jcku5", "img": "pop/06.jpg"}, {"no": 7, "name": "ふくもと（福本商店）", "url": "https://forms.gle/YW3EuJ6e4p4TDn3F6", "img": "pop/07.jpg"}, {"no": 9, "name": "プライベートサロン Bonita", "url": "https://forms.gle/g5EgWzpvE6AxeSbw6", "img": "pop/09.jpg"}, {"no": 10, "name": "Ayazuki", "url": "https://forms.gle/3NGcEEmGkZKDnJSG9", "img": "pop/10.jpg"}, {"no": 11, "name": "菓子工房 ぴょん", "url": "https://forms.gle/Z3A5mbTo1SkZLRWx9", "img": "pop/11.jpg"}, {"no": 13, "name": "fiore フィオーレ", "url": "https://forms.gle/VXjPrE9qYKgCaNJL7", "img": "pop/13.jpg"}, {"no": 14, "name": "precious", "url": "https://forms.gle/5vaFNeHRPU2PTVFr5", "img": "pop/14.jpg"}, {"no": 15, "name": "羅井先生", "url": "https://forms.gle/wSnKbbiNsZ3tnXDZ9", "img": "pop/15.jpg"}, {"no": 16, "name": "yukie先生", "url": "https://forms.gle/zxCuQvoB9JM9B3iC8", "img": "pop/16.jpg"}, {"no": 17, "name": "占星術師メーテル", "url": "https://forms.gle/GWPnsP9bcrSmkdkf6", "img": "pop/17.jpg"}, {"no": 18, "name": "cocoro.tomoco", "url": "https://forms.gle/xVYLyACv8ctpKGyB9", "img": "pop/18.jpg"}, {"no": 19, "name": "三結 天然石オーダーブレス", "url": "https://forms.gle/XsVe7TonFSpbbRxp6", "img": "pop/19.jpg"}];
+const safeUrl = u => /^https:\/\/forms\.gle\/[A-Za-z0-9]+$/.test(String(u)) ? u : '#';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid = document.getElementById('grid'), none = document.getElementById('none'), q = document.getElementById('q');
+function render(){
+  const k = q.value.trim().toLowerCase();
+  const list = SHOPS.filter(s => !k || s.name.toLowerCase().includes(k) || String(s.no) === k);
+  grid.innerHTML = list.map(s => `<article class="shop"><div class="top"><span class="no">${Number(s.no)}</span><span class="nm">${esc(s.name)}</span></div>
+<a class="pic" href="${esc(s.img)}" target="_blank" rel="noopener" data-no="${Number(s.no)}" aria-label="${esc(s.name)}のPOPを大きく見る"><img src="${esc(s.img)}" alt="${esc(s.name)}のPOP（QRコードつき）" loading="lazy" width="720" height="1018"></a>
+<a class="go" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">アンケートを開く（ためし）</a></article>`).join('');
+  none.hidden = list.length > 0;
+}
+q.addEventListener('input', render);
+render();
+const dlg = document.getElementById('dlg');
+grid.addEventListener('click', e => {
+  const b = e.target.closest('a.pic'); if (!b || !dlg.showModal) return;
+  e.preventDefault();
+  const s = SHOPS.find(x => String(x.no) === b.dataset.no); if (!s) return;
+  document.getElementById('dlgT').textContent = s.no + '　' + s.name;
+  const im = document.getElementById('dlgI'); im.src = s.img; im.alt = s.name + 'のPOP';
+  dlg.showModal();
+});
+document.getElementById('dlgX').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+</script>
+</body></html>
