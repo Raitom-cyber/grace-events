@@ -6,11 +6,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: やさしい手作りマルシェの案内。運営仲間に「これで良い？」と見せる
-   IDEA: 会場の掲示板。POPが番号順に貼られていて、手に取って試せる
-   PICTURE: 一番上に「QR → 答える → クーポン → 正の字 → 集計」の流れを大きく
-   COLOUR and TYPE: grace の空色 #1f8fc4 と オレンジ #e0701a、生成りの地。Zen Maru Gothic
-   LAYOUT: 流れ → 18店のカード → 画面の見本 → 困った時 → マップ → 案内文 */
 :root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14191d);--card:light-dark(#fff,#1d252b);--ink:light-dark(#1d2a33,#eef3f6);--mute:light-dark(#5b6770,#a9b6bf);--sky:#1f8fc4;--sky2:light-dark(#e3f3fb,#16303f);--org:#e0701a;--org2:light-dark(#fff0e2,#3a2615);--line:light-dark(#e3ddd0,#2c363d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -70,14 +65,14 @@ dialog button{font:inherit;border:0;background:var(--sky2);color:var(--ink);bord
 
 <header class="band hero"><div class="wrap">
 <h1>12/20 grace　運営用まとめ</h1>
-<p class="lead">運営のみなさん向けのページです。このページ1つで、<b>受付に置くQR・18店のPOP・当日困った時の一覧・会場マップ</b>が見られます。各店のボタンから、ためしにアンケートに入ってみてもOKです（送信もOK・12/18まで。ためしの答えは12/19に全部消します）。</p>
+<p class="lead">運営のみなさん向けのページです。このページ1つで、<b>受付に置くQR・18店のPOP・当日困った時の一覧・会場マップ</b>が見られます。各店のボタンから、ためしにアンケートに入ってみてもOKです（送信もOK・<b>12/18まで</b>。ためしの答えは12/19に全部消します。<b>12/19からは押さないでください</b>＝本番の数に入ります）。</p>
 <span class="note">集計表は運営だけが見ます。このページにお客さんの情報は入っていません</span>
 <div class="flow">
 <div class="st"><i>1</i><b>QRを読む</b><span>お店のPOPのQRを、スマホのカメラで</span></div>
 <div class="st"><i>2</i><b>30秒で答える</b><span>★の3つだけでOK。名前・連絡先はなくてOK</span></div>
 <div class="st"><i>3</i><b>クーポンが出る</b><span>「○○専用クーポン」の画面をお店の人に見せる</span></div>
 <div class="st"><i>4</i><b>正の字で1つ</b><span>500円以上なら100円引き。お店は正の字で数える</span></div>
-<div class="st money"><i>¥</i><b>集計と補填</b><span>答えは運営の集計表へ自動で。補填は「アンケートの数」と「正の字」の少ないほう×100円（全店合わせて先着100人）</span></div>
+<div class="st money"><i>¥</i><b>集計と補填</b><span>答えは運営の集計表へ自動で。補填は「アンケートの数」と「正の字」の少ないほう×100円（案内は全店合わせて先着100人。こえた分は運営で相談）</span></div>
 </div>
 <nav class="nav"><a href="#uketsuke">受付に置くQR</a><a href="#shops">18店のPOP</a><a href="#screen">出る画面</a><a href="#trouble">困った時</a><a href="#map">会場マップ</a></nav>
 </div></header>
@@ -95,7 +90,7 @@ dialog button{font:inherit;border:0;background:var(--sky2);color:var(--ink);bord
 <section class="band" id="shops"><div class="wrap">
 <h2>② 18店のPOP（お店ごとのQR）</h2>
 <p><b>お店ごとにQRを分けているのは、アンケートを取りやすくするためです。</b>どのお店で答えてくれたかが自動で分かるので、お店ごとの数や「どこから来た・何歳くらい」をまとめやすく、特典（100円引き）の数もお店ごとに合わせられます。</p>
-<p>三角に折ってテーブルに立てる形です（運営ブース → 1番から順に並んでいます）。</p>
+<p>下はA4のPOPです。テーブルに立てる三角のPOPも、同じQRで18店分あります（運営ブース → 1番から順に並んでいます）。</p>
 <div class="tools"><input id="q" type="search" placeholder="お店の名前でさがす" aria-label="お店の名前でさがす"><small>POPをタップすると大きく見られます</small></div>
 <div class="grid" id="grid"></div>
 <p class="empty" id="none" hidden>その名前のお店は見つかりません。</p>
@@ -104,18 +99,20 @@ dialog button{font:inherit;border:0;background:var(--sky2);color:var(--ink);bord
 
 <section class="band alt" id="screen"><div class="wrap two">
 <div>
-<h2>③ 送信すると出る画面</h2>
+<h2>③ 送信すると出る画面（見本・一部省略）</h2>
 <ul class="pts">
 <li>全店同じ質問です（お店の名前だけちがいます）。<b>★の3つ</b>（どこから・年代・今日はどうだったか）だけ答えればOK。</li>
 <li>お名前・メールは書かなくてOK。書いてもらった時も運営だけが持ち、お店には渡しません。</li>
 <li>お店の方は、<b>送信した直後のこの画面</b>を見て、500円以上なら100円引き → 正の字で1つ。前に撮った画面（スクショ）は使えません。</li>
-<li>運営が特典を締めた後に送信した人には、この画面のかわりに「本日のアンケート特典は終了しました」が出ます。上限に来ても自動では止まらないので、締めるのは運営の判断です。正の字の数は、お昼ごろと終わりに運営が聞きに行きます。</li>
+<li>運営が特典を締めた後に送信した人には、この画面のかわりに「本日のアンケート特典は終了しました」が出ます。回答が100件に届いたら運営に知らせが出ます。自動では止まらないので、締めるかどうかは運営が決めます。正の字の数は、お昼ごろと終わりに運営が聞きに行きます。</li>
 </ul>
 </div>
 <div class="phone"><span class="t">🎫 grace クーポン</span><div class="rule"></div>　【お店の名前】専用
 　500円以上お買い上げの方
 　<span class="big">100円引き</span><div class="rule"></div>👉 この画面を【お店の名前】のお店の人に見せてください（1人1回）
 ※ほかのお店では使えません。前に撮った画面（スクショ）も使えません。
+
+お店の方へ：送信した直後のこの画面を見て、500円以上お買い上げの方なら特典OK。正の字で1つ数えてください。
 
 ありがとうございました！
 📣 次のgraceのお知らせはインスタで</div>
@@ -127,9 +124,9 @@ dialog button{font:inherit;border:0;background:var(--sky2);color:var(--ink);bord
 <img class="shot" src="trouble.jpg" alt="当日困った時の一覧の表。QRが開かない、最後の画面が出ない、電波が弱いなどの対処" loading="lazy">
 </div></section>
 
-<section class="band alt" id="map"><div class="wrap two">
+<section class="band alt" id="map"><div class="wrap">
 <div><h2>⑤ 会場マップ（ご参考に）</h2><p>全員のブースの番号と名前が入っています。POPの番号と同じです。</p></div>
-<img class="shot" src="map.jpg" alt="会場マップ。境内1〜8、本堂9〜14、室内②15〜19、本堂の前20" loading="lazy">
+<img class="shot" src="map.jpg" alt="会場マップ。境内1〜8、本堂9〜14、室内②15〜19、本堂の前20" loading="lazy" style="max-width:520px">
 </div></section>
 
 
@@ -149,7 +146,7 @@ function render(){
   const list = SHOPS.filter(s => !k || s.name.toLowerCase().includes(k) || String(s.no) === k);
   grid.innerHTML = list.map(s => `<article class="shop"><div class="top"><span class="no">${Number(s.no)}</span><span class="nm">${esc(s.name)}</span></div>
 <a class="pic" href="${esc(s.img)}" target="_blank" rel="noopener" data-no="${Number(s.no)}" aria-label="${esc(s.name)}のPOPを大きく見る"><img src="${esc(s.img)}" alt="${esc(s.name)}のPOP（QRコードつき）" loading="lazy" width="720" height="1018"></a>
-<a class="go" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">アンケートを開く（ためし）</a></article>`).join('');
+<a class="go" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">ためしに開く</a></article>`).join('');
   none.hidden = list.length > 0;
 }
 q.addEventListener('input', render);
