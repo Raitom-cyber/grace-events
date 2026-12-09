@@ -114,7 +114,7 @@ h1 .in{display:block;margin-top:8px;font-size:26px;color:var(--sun-ink)}
 .m-small{font-size:12px;fill:#666}
 .m-note{font-size:13px;fill:var(--sun-ink);text-anchor:start!important}
 .m-live{fill:#fff0e0;stroke:var(--sun);stroke-width:2}
-.m-live-t{font-size:14px;fill:var(--sun-ink)}
+.m-live-t{font-size:13px;fill:var(--sun-ink)}
 .m-pillar{fill:#d8c9ad;stroke:#9c8560;stroke-width:1.5}
 .m-rest{fill:#fff;stroke:#a9c79a;stroke-dasharray:4 3}
 .m-gate{fill:#efe6d6;stroke:#b39b74;stroke-width:2}
@@ -212,7 +212,7 @@ footer .thanks span{display:block;font-size:28px;color:var(--sun)}
       <rect class="m-no" x="206" y="28" width="98" height="70"/>
       <circle class="m-pillar" cx="206" cy="100" r="7"/><circle class="m-pillar" cx="304" cy="100" r="7"/>
       <text class="m-small" x="255" y="58">仏様</text><text class="m-small" x="255" y="78">立ち入り禁止</text>
-      <rect class="m-live" x="200" y="210" width="110" height="34" rx="17"/>
+      <rect class="m-live" x="186" y="210" width="138" height="34" rx="17"/>
       <text class="m-live-t" x="255" y="233">♪20 来十夢 Live</text>
       <text class="m-note" x="10" y="232">本堂は飲食禁止</text>
       <text class="m-area" x="30" y="420" writing-mode="tb">境内</text>
@@ -311,7 +311,7 @@ var SHOPS = [
  {no:16, name:'yukie先生',              cat:'care',  what:'九星氣学',                                   gift:'', cond:'',  insta:'',                      form:''},
  {no:17, name:'占星術師メーテル',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
  {no:18, name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', bio:'ココロとカラダのつながりを大切に 🍀', logo:'logo/cocoro.tomoco.jpg'},
- {no:19, name:'みかさん',                  cat:'care',  what:'パワーストーンなど',                           gift:'', cond:'',  insta:'',                      form:''},
+ {no:19, name:'三結 天然石オーダーブレス', cat:'care',  what:'パワーストーン（天然石のオーダーブレス）',                           gift:'', cond:'',  insta:'',                      form:''},
  {no:20, name:'来十夢（RAITOM）', cat:'care', kind:'スペシャルライブ・音楽', live:true, what:'アコギの弾き語りとギターソロ（洋楽のカバー・オリジナル）', bio:'演奏の時間は、下の「音楽の演奏」に。投げ銭でどうぞ 🎸', gift:'', cond:'', insta:'raitom_accoustic', form:'', logo:'logo/raitom_accoustic.jpg'}
 ];
 /* ===== ここまで ===== */
@@ -348,7 +348,11 @@ if (POSTHOG_KEY) { try {
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-function formUrl(s){ var u = String(s.form || '').trim(); if (!u) return ''; try { var x = new URL(u); return (x.protocol === 'https:' && x.hostname) ? x.href : ''; } catch (e) { return ''; } }
+// GoogleフォームのURLだけ通す（https で forms.gle か、docs.google.com の /forms/〜）。それ以外は空＝ボタンを出さない
+function formUrl(s){ var u = String(s.form || '').trim(); if (!u) return ''; try { var x = new URL(u);
+  if (x.protocol !== 'https:' || x.username || x.password || x.port) return '';
+  var ok = x.hostname === 'forms.gle' || (x.hostname === 'docs.google.com' && x.pathname.indexOf('/forms/') === 0);
+  return ok ? x.href : ''; } catch (e) { return ''; } }
 function igId(s){ var v = String(s.insta || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').split(/[/?#]/)[0]; return (/^[A-Za-z0-9._]{1,30}$/.test(v) && /[A-Za-z0-9_]/.test(v)) ? v : ''; }
 
 function areaOf(n){ return n <= 8 ? '境内' : n <= 14 ? '本堂' : n <= 19 ? '室内②' : '本堂の前'; }
