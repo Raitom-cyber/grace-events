@@ -150,6 +150,7 @@ footer .ig-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;f
 footer .priv{margin-top:10px;padding:14px 16px;border-radius:16px;background:#f3f6f8}
 footer .priv b{display:block}
 footer .thanks{margin-top:24px;padding:18px 16px;border-radius:20px;background:linear-gradient(135deg,#fff4e8,#e3f4fc);text-align:center;font-size:18px;font-weight:800;line-height:1.6;color:var(--deep)}
+footer .thanks .temple{display:block;margin-top:12px;font-size:15px;font-weight:700;opacity:.85}
 footer .thanks span{display:block;font-size:28px;color:var(--sun)}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 @media (min-width:480px){h1 .my{font-size:64px}}
@@ -273,9 +274,9 @@ footer .thanks span{display:block;font-size:28px;color:var(--sun)}
     <a class="ig-link" id="graceIg" href="https://www.instagram.com/minnanograce/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>graceのインスタを見る</a>
     <div class="priv">
       <b>ちょっとだけ、お知らせ</b>
-      <p>このページやアンケートは、みなさんの声をお借りして、よりよいイベントにしていくための参考にさせていただきます。お名前などの個人情報は、集めませんし、いただきません。</p>
+      <p>このアンケートは、みなさまのお声をもとに、より良いイベントにしていきたいという、私たち運営の想いのもと実施しています。<br>いただいたご意見は、今後の参考にさせていただきます。<br>(お名前などの個人情報は集めません)</p>
     </div>
-    <p class="thanks"><span aria-hidden="true">☀</span> 来てくださって、ありがとうございます。<br>みなさんと過ごす一日を、楽しみにしています。</p>
+    <p class="thanks"><span aria-hidden="true">☀</span> graceにご来場いただき、ありがとうございます。<br>みなさまと過ごすお時間を楽しみにしています。<small class="temple">会場をお貸しくださった光攝寺さまに、心より感謝申し上げます。</small></p>
   </footer>
 </main>
 <script>
@@ -294,7 +295,7 @@ var POSTHOG_KEY = '';
 var SURVEY_URL = '';  // 運営ブースのアンケートURL（https://〜）を入れると「ここから答える」ボタンが出る。空ならボタンなし（お店のQRから答える）
 var LIVE_TIME = '13:30開始予定（当日の流れで、早ければ13:00に始まります）';   // 演奏の時間（例：'11:00〜 ／ 13:30〜'）。空なら「当日、会場でお知らせします」
 var SHOPS = [
- {no:8, name:'みんなのgrace', cat:'host', motto:'みんなでつくる、みんなの陽だまり。', what:'いちご・野菜・果物などの委託販売や、販売もときどきしています', gift:'', cond:'', insta:'minnanograce', form:'', bio:'岸和田から、お店と人と音楽がつながる場をつくっています ☀', logo:'logo/minnanograce.jpg'},
+ {no:8, name:'みんなのgrace', cat:'host', motto:'みんなでつくる、みんなの陽だまり。', what:'いちご・野菜・果物などの委託販売、ハンドメイド作品などの委託販売も、おこなっています', gift:'', cond:'', insta:'minnanograce', form:'', bio:'岸和田から、お店と人と音楽がつながる場をつくっています ☀', logo:'logo/minnanograce.jpg'},
  {no:1, name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', bio:'「ずーっとやりたかった」たこ焼き屋さん 🐙', logo:'logo/takopon0141.jpg'},
  {no:2, name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', bio:'国産小麦と自家製酵母。卵・乳を使わないベーグルとパン 🥯', logo:'logo/ashitanopan_fufu.jpg'},
  {no:3, name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', bio:'熊本の恵みをマルシェで。馬肉コロッケが人気 🌸', logo:'logo/mio931014.jpg'},
