@@ -153,6 +153,23 @@ footer .thanks{margin-top:24px;padding:18px 16px;border-radius:20px;background:l
 footer .thanks .temple{display:block;margin-top:12px;font-size:15px;font-weight:700;opacity:.85}
 footer .thanks span{display:block;font-size:28px;color:var(--sun)}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+/* 2026-12-12 UXの直し（F1〜F7） */
+.nw{white-space:nowrap}
+.shop{scroll-margin-top:136px}
+a.pin{text-decoration:none;box-shadow:0 0 0 2px #bfe3f5 inset;cursor:pointer}
+a.pin::after{content:" 地図";font-size:13px;font-weight:700}
+.map g{cursor:pointer}
+.map g.hit circle,.map g.hit rect{stroke:var(--sun);stroke-width:5}
+.map-list a{color:inherit;text-decoration:none;display:block;min-height:32px}
+@keyframes hit{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.map g.hit{transform-box:fill-box;transform-origin:center;animation:hit .5s ease-in-out 4}
+.shop.hit{box-shadow:0 0 0 4px var(--sun)}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.map g:focus,.m-live:focus{outline:none}
+.map g:focus-visible circle,.map g:focus-visible rect,.m-live:focus-visible{stroke:var(--deep);stroke-width:5}
+.m-live.hit{stroke-width:5}
+.totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:none;min-height:48px;padding:0 16px;align-items:center;border-radius:999px;background:var(--deep);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.totop.show{display:inline-flex}
 @media (min-width:480px){h1 .my{font-size:64px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -176,7 +193,7 @@ footer .thanks span{display:block;font-size:28px;color:var(--sun)}
   <div class="hero-in">
     <span class="stamp"><i aria-hidden="true">♪</i>12月20日（日）光攝寺</span>
     <h1><span class="my">My grace</span><span class="in">in 光攝寺</span></h1>
-    <p class="season"><span id="total">16</span>のお店と音楽が集まる、12月のマルシェ</p>
+    <p class="season"><span id="total">16</span>のお店と音楽が集まる、<span class="nw">12月のマルシェ</span></p>
     <p class="lead">食べて、ほっとして、お気に入りを見つけてね。</p>
     <a class="go-map" href="#map">📍 会場マップを見る</a>
   </div>
@@ -205,7 +222,7 @@ footer .thanks span{display:block;font-size:28px;color:var(--sun)}
   <section class="mapbox" id="map" aria-label="会場マップ">
     <h2>会場マップ</h2>
     <p class="map-lead">数字は、お店の紹介にある番号です。</p>
-    <svg class="map" viewBox="0 0 360 572" role="img" aria-label="会場マップ。上の左が室内2、上の右が本堂、下が境内">
+    <svg class="map" viewBox="0 0 360 572" role="group" aria-label="会場マップ。上の左が室内2、上の右が本堂、下が境内">
       <text class="m-area" x="75" y="20">室内②</text>
       <rect class="m-room" x="8" y="28" width="134" height="176" rx="10"/>
       <text class="m-area" x="255" y="20">本堂</text>
@@ -243,10 +260,6 @@ footer .thanks span{display:block;font-size:28px;color:var(--sun)}
       <g class="m-c"><circle cx="34" cy="162" r="17"/><text x="34" y="167">19</text></g>
     </svg>
     <div id="mapList" class="map-list"></div>
-  </section>
-
-  <section class="also" aria-label="お店のほかに">
-    <div><h2>お子さまの手形アート</h2><p>小さな手で、冬の思い出づくり。本堂の⑫のブースに来てね。</p></div>
   </section>
 
   <section class="artist" id="live" aria-label="音楽の演奏">
@@ -295,24 +308,25 @@ var POSTHOG_KEY = '';
 var SURVEY_URL = '';  // 運営ブースのアンケートURL（https://〜）を入れると「ここから答える」ボタンが出る。空ならボタンなし（お店のQRから答える）
 var LIVE_TIME = '13:30開始予定（当日の流れで、早ければ13:00に始まります）';   // 演奏の時間（例：'11:00〜 ／ 13:30〜'）。空なら「当日、会場でお知らせします」
 var SHOPS = [
- {no:8, name:'みんなのgrace', cat:'host', what:'いちご・野菜・果物などの委託販売、ハンドメイド作品などの委託販売も、おこなっています', gift:'', cond:'', insta:'minnanograce', form:'', logo:'logo/minnanograce.jpg'},
- {no:1, name:'どんぐりキッチン',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', bio:'「ずーっとやりたかった」たこ焼き屋さん 🐙', logo:'logo/takopon0141.jpg'},
- {no:2, name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', bio:'国産小麦と自家製酵母。卵・乳を使わないベーグルとパン 🥯', logo:'logo/ashitanopan_fufu.jpg'},
- {no:3, name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', bio:'熊本の恵みをマルシェで。馬肉コロッケが人気 🌸', logo:'logo/mio931014.jpg'},
- {no:4, name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:'', bio:'国産小麦で焼き上げるベビーカステラ。味もトッピングもいろいろ 😋', logo:'logo/fukufukudou33.jpg'},
- {no:5, name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:'', bio:'岸里玉出のカフェ。こだわりの珈琲を持ってきてくれます ☕', logo:'logo/rabbitcoffee_isao.jpg'},
- {no:6, name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'donchan.s.tacoskishiwada', form:'', bio:'岸和田のタコス屋さん。テント販売やキッチンカーでも出店しています 🌮', logo:'logo/donchan.s.tacoskishiwada.jpg', video:'https://www.youtube.com/watch?v=sQsa5dh3h4k'},
- {no:7, name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', tags:['子ども向け']},
- {no:9, name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:'', bio:'東岸和田のプライベートサロン 🌿', logo:'logo/sayu.ear.pro.osaka.jpg'},
- {no:10, name:'Ayazuki',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:'', bio:'ハンドメイドのヘアアクセサリー。作り方の講座もしています 🎀', logo:'logo/ayazuki_handmade.jpg'},
- {no:11, name:'菓子工房 ぴょん',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:'', bio:'米粉で、白砂糖を使わずに作るお菓子。和の心をぎゅっと 🍘', logo:'logo/pyon2021.03.jpg'},
- {no:13, name:'fiore フィオーレ',          cat:'goods', what:'招福お正月飾り・小物・アクセサリー',         gift:'', cond:'',  insta:'',                      form:''},
- {no:14, name:'precious',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:'', bio:'元メーカーエステティシャンの、和泉大宮のプライベートサロン ✨', logo:'logo/salonmyprecious.jpg'},
- {no:15, name:'羅井先生',               cat:'care',  what:'九星氣学など',                               gift:'', cond:'',  insta:'',                      form:''},
- {no:16, name:'yukie先生',              cat:'care',  what:'九星氣学',                                   gift:'', cond:'',  insta:'',                      form:''},
- {no:17, name:'占星術師メーテル',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
- {no:18, name:'cocoro.tomoco',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', bio:'ココロとカラダのつながりを大切に 🍀', logo:'logo/cocoro.tomoco.jpg'},
- {no:19, name:'三結 天然石オーダーブレス', cat:'care',  what:'パワーストーン（天然石のオーダーブレス）',                           gift:'', cond:'',  insta:'',                      form:''},
+ {no:8, name:'みんなのgrace', survey:'yes', cat:'host', what:'いちご・野菜・果物などの委託販売、ハンドメイド作品などの委託販売も、おこなっています', gift:'', cond:'', insta:'minnanograce', form:'', logo:'logo/minnanograce.jpg'},
+ {no:1, name:'どんぐりキッチン', survey:'yes',          cat:'food',  what:'たこ焼き・ふりふりポテト・唐揚げ・ドリンク', gift:'', cond:'',  insta:'takopon0141',           form:'', bio:'「ずーっとやりたかった」たこ焼き屋さん 🐙', logo:'logo/takopon0141.jpg'},
+ {no:2, name:'あしたのぱん fufu', survey:'yes',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', bio:'国産小麦と自家製酵母。卵・乳を使わないベーグルとパン 🥯', logo:'logo/ashitanopan_fufu.jpg'},
+ {no:3, name:'京櫻', survey:'yes',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', bio:'熊本の恵みをマルシェで。馬肉コロッケが人気 🌸', logo:'logo/mio931014.jpg'},
+ {no:4, name:'ふくふく堂', survey:'yes',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:'', bio:'国産小麦で焼き上げるベビーカステラ。味もトッピングもいろいろ 😋', logo:'logo/fukufukudou33.jpg'},
+ {no:5, name:'rabbit coffee', survey:'yes',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:'', bio:'岸里玉出のカフェ。こだわりの珈琲を持ってきてくれます ☕', logo:'logo/rabbitcoffee_isao.jpg'},
+ {no:6, name:"Donchan's Tacos", survey:'yes',           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'donchan.s.tacoskishiwada', form:'', bio:'岸和田のタコス屋さん。テント販売やキッチンカーでも出店しています 🌮', logo:'logo/donchan.s.tacoskishiwada.jpg', video:'https://www.youtube.com/watch?v=sQsa5dh3h4k'},
+ {no:7, name:'ふくもと（福本商店）', survey:'yes',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', tags:['子ども向け']},
+ {no:9, name:'プライベートサロン Bonita', survey:'yes', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:'', bio:'東岸和田のプライベートサロン 🌿', logo:'logo/sayu.ear.pro.osaka.jpg'},
+ {no:10, name:'Ayazuki', survey:'yes',                   cat:'goods', what:'アクセサリー・布雑貨',                       gift:'', cond:'',  insta:'ayazuki_handmade',      form:'', bio:'ハンドメイドのヘアアクセサリー。作り方の講座もしています 🎀', logo:'logo/ayazuki_handmade.jpg'},
+ {no:11, name:'菓子工房 ぴょん', survey:'yes',           cat:'food',  what:'米粉の焼き菓子',                             gift:'', cond:'',  insta:'pyon2021.03',           form:'', bio:'米粉で、白砂糖を使わずに作るお菓子。和の心をぎゅっと 🍘', logo:'logo/pyon2021.03.jpg'},
+ {no:12, name:'お子さまの手形アート',      cat:'goods', kind:'子ども・無料', free:true, what:'小さな手で、冬の思い出づくり。お子さまの手形をとります', gift:'', cond:'', insta:'', form:'', tags:['無料','子ども向け']},
+ {no:13, name:'fiore フィオーレ', survey:'yes',          cat:'goods', what:'招福お正月飾り・小物・アクセサリー',         gift:'', cond:'',  insta:'',                      form:''},
+ {no:14, name:'precious', survey:'yes',                  cat:'care',  what:'ハンドマッサージ・フェイスマスク販売',       gift:'', cond:'',  insta:'salonmyprecious',       form:'', bio:'元メーカーエステティシャンの、和泉大宮のプライベートサロン ✨', logo:'logo/salonmyprecious.jpg'},
+ {no:15, name:'羅井先生', survey:'yes',               cat:'care',  what:'九星氣学など',                               gift:'', cond:'',  insta:'',                      form:''},
+ {no:16, name:'yukie先生', survey:'yes',              cat:'care',  what:'九星氣学',                                   gift:'', cond:'',  insta:'',                      form:''},
+ {no:17, name:'占星術師メーテル', survey:'yes',          cat:'care',  what:'占星術',                                     gift:'', cond:'',  insta:'',                      form:''},
+ {no:18, name:'cocoro.tomoco', survey:'yes',             cat:'care',  what:'レイキヒーリング・パワーストーン心理鑑定',   gift:'', cond:'',  insta:'cocoro.tomoco',         form:'', bio:'ココロとカラダのつながりを大切に 🍀', logo:'logo/cocoro.tomoco.jpg'},
+ {no:19, name:'三結 天然石オーダーブレス', survey:'yes', cat:'care',  what:'パワーストーン（天然石のオーダーブレス）',                           gift:'', cond:'',  insta:'',                      form:''},
  {no:20, name:'来十夢（RAITOM）', cat:'care', kind:'スペシャルライブ・音楽', live:true, what:'アコギの弾き語りとギターソロ（洋楽のカバー・オリジナル）', bio:'演奏の時間は、下の「音楽の演奏」に。投げ銭でどうぞ 🎸', gift:'', cond:'', insta:'raitom_accoustic', form:'', logo:'logo/raitom_accoustic.jpg'}
 ];
 /* ===== ここまで ===== */
@@ -361,13 +375,12 @@ function areaOf(n){ return n <= 8 ? '境内' : n <= 14 ? '本堂' : n <= 19 ? '�
 (function(){
   var g = {'境内':[], '本堂':[], '室内②':[]};
   SHOPS.forEach(function(s){ if (s.no && s.no < 20) g[areaOf(s.no)].push([s.no, s.name]); });
-  g['本堂'].push([12, 'お子さまの手形アート']);
   var h = '';
   ['境内','本堂','室内②'].forEach(function(a){
     g[a].sort(function(x, y){ return x[0] - y[0]; });
-    h += '<div><h3>' + a + '</h3><ol>' + g[a].map(function(x){ return '<li><b>' + x[0] + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ol></div>';
+    h += '<div><h3>' + a + '</h3><ol>' + g[a].map(function(x){ return '<li><a href="#shop-' + x[0] + '" data-go="' + x[0] + '"><b>' + x[0] + '</b>' + esc(x[1]) + '</a></li>'; }).join('') + '</ol></div>';
   });
-  h += '<div><h3>本堂の前</h3><ol><li><b>20</b>♪ 来十夢（RAITOM）の演奏</li></ol></div>';
+  h += '<div><h3>本堂の前</h3><ol><li><a href="#live" data-live="1"><b>20</b>♪ 来十夢（RAITOM）の演奏</a></li></ol></div>';
   document.getElementById('mapList').innerHTML = h;
 })();
 function draw(cat){
@@ -383,10 +396,12 @@ function draw(cat){
       note = 'アンケートの特典：' + (cond ? cond + ' ' : '') + gift;
     }
     var logo = /^logo\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(s.logo || '') ? s.logo : '';
-    h += '<article class="shop' + (s.cat === 'host' ? ' host' : '') + '"' + (s.cat === 'host' ? '' : ' style="--bg:' + k.bg + ';--c:' + k.c + '"') + '>' +
+    // F1：お店にアンケートのQRがある（演奏・無料のブース・対象外の店を除く）なら札を出す
+    var qr = s.survey === 'yes';  // お店ごとのQR一覧（QRアンケート完全キット）にある店だけ survey:'yes'
+    h += '<article class="shop' + (s.cat === 'host' ? ' host' : '') + '"' + (s.no ? ' id="shop-' + (+s.no) + '" tabindex="-1"' : '') + (s.cat === 'host' ? '' : ' style="--bg:' + k.bg + ';--c:' + k.c + '"') + '>' +
          '<span class="ico" aria-hidden="true">' + (logo ? '<img src="' + logo + '" alt="" loading="lazy" width="48" height="48">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + k.svg + '</svg>') + '</span>' +
-         (form ? '<span class="tag">アンケート特典あり</span>' : '') +
-         '<p class="kind">' + esc(s.kind || k.label) + (s.no ? '<span class="pin">📍' + areaOf(s.no) + ' ' + s.no + '</span>' : '') + '</p>' +
+         (qr ? '<span class="tag">100円引きOK</span>' : '') +
+         '<p class="kind">' + esc(s.kind || k.label) + (s.no ? '<a class="pin" href="' + (s.live ? '#live' : '#map') + '" data-pin="' + (+s.no) + '" aria-label="' + esc(s.name) + 'の場所を会場マップで見る">📍' + areaOf(s.no) + ' ' + s.no + '</a>' : '') + '</p>' +
          '<h3>' + esc(s.name) + '</h3>' +
          (s.motto ? '<p class="motto">' + esc(s.motto) + '</p>' + (s.bio ? '<p class="bio">' + esc(s.bio) + '</p>' : '') + '<p class="small">' + esc(s.what) + '</p>'
                   : '<p class="what">' + esc(s.what) + '</p>' + (s.bio ? '<p class="bio">' + esc(s.bio) + '</p>' : '')) +
@@ -403,7 +418,7 @@ function draw(cat){
   document.getElementById('list').innerHTML = h;
 }
 
-document.getElementById('total').textContent = SHOPS.filter(function(s){ return !s.live; }).length;
+document.getElementById('total').textContent = SHOPS.filter(function(s){ return !s.live && !s.free; }).length;
 (function(){ var u = formUrl({form: SURVEY_URL}), b = document.getElementById('surveyBtn');
   b.innerHTML = u ? '<a class="go" id="surveyGo" href="' + esc(u) + '" target="_blank" rel="noopener">運営ブースのアンケートに答える</a><p class="sv-cond">ここから答えた時は、運営ブースで500円以上のお買い上げで100円引きになります。</p>' : '';
   var g = document.getElementById('surveyGo'); if (g) g.addEventListener('click', function(){ track('survey_click', {shop: 'みんなのアンケート'}); });
@@ -412,7 +427,8 @@ document.getElementById('liveTime').textContent = LIVE_TIME ? '演奏の時間�
 var btns = document.querySelectorAll('.cats button');
 btns.forEach(function(b){
   var c = b.dataset.cat;
-  b.querySelector('small').textContent = SHOPS.filter(function(s){ return c === 'all' || s.cat === c; }).length;
+  // F5：「すべて」は数を出さない（上の「18のお店と音楽」と数がぶつからないように）
+  b.querySelector('small').textContent = c === 'all' ? '' : SHOPS.filter(function(s){ return s.cat === c; }).length;
   b.addEventListener('click', function(){
     btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     draw(c);
@@ -431,6 +447,67 @@ document.getElementById('artistIg').addEventListener('click', function(){ track(
 document.getElementById('graceIg').addEventListener('click', function(){ track('insta_click', {shop: 'grace（下の案内）'}); });
 
 draw('all');
+
+// F2：カードの📍を押すと、会場マップのその番号が画面の真ん中に来て光る
+var hitTimer = {};
+function lightUp(el, key){
+  clearTimeout(hitTimer[key]); el.classList.remove('hit'); void el.getBoundingClientRect();
+  el.classList.add('hit'); hitTimer[key] = setTimeout(function(){ el.classList.remove('hit'); }, 2600);
+}
+function mapG(no){ var hit = null; document.querySelectorAll('.map g').forEach(function(g){ if (g.textContent.trim() === String(no)) hit = g; }); return hit; }
+function flashMap(no){
+  var g = mapG(no); if (!g) return;
+  g.scrollIntoView({block:'center'});
+  lightUp(g, 'map');
+}
+// F3：会場マップの番号・下の一覧を押すと、そのお店のカードへ（絞り込み中なら「すべて」に戻す）
+function goShop(no){
+  var el = document.getElementById('shop-' + no);
+  if (!el) { btns[0].click(); el = document.getElementById('shop-' + no); }
+  if (!el) return;
+  el.scrollIntoView({block:'start'});
+  el.focus({preventScroll:true});
+  lightUp(el, 'card');
+}
+function goLive(){
+  var live = document.getElementById('live');
+  if (live.hidden) btns[0].click();
+  live.scrollIntoView({block:'start'});
+  if (!live.hasAttribute('tabindex')) live.setAttribute('tabindex', '-1');
+  live.focus({preventScroll:true});
+}
+document.getElementById('list').addEventListener('click', function(e){
+  var p = e.target.closest('a[data-pin]'); if (!p) return;
+  e.preventDefault();
+  if (p.getAttribute('href') === '#live') goLive(); else flashMap(p.dataset.pin);
+});
+function asLink(el, label, go){
+  el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', label);
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+}
+document.querySelectorAll('.map g').forEach(function(g){
+  var no = g.textContent.trim(); if (!/^\d+$/.test(no)) return;
+  asLink(g, no + '番のお店を見る', function(){ goShop(no); track('map_click', {no: no}); });
+});
+var liveR = document.querySelector('.m-live'), liveT = document.querySelector('.m-live-t');
+if (liveR) asLink(liveR, '20番 来十夢の演奏を見る', goLive);
+if (liveT) { liveT.style.cursor = 'pointer'; liveT.addEventListener('click', goLive); }
+document.getElementById('mapList').addEventListener('click', function(e){
+  var a = e.target.closest('a[data-go],a[data-live]'); if (!a) return;
+  e.preventDefault();
+  if (a.dataset.live) goLive(); else goShop(a.dataset.go);
+});
+</script>
+<!-- F7：上へ戻る -->
+<a class="totop" id="totop" href="#" aria-label="ページの一番上へ戻る">↑ 上へ</a>
+<script>
+(function(){ var t = document.getElementById('totop');
+  function on(){ t.classList.toggle('show', window.pageYOffset > window.innerHeight * 1.2); }
+  window.addEventListener('scroll', on, {passive:true}); on();
+  t.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, 0); });
+})();
 </script>
 </body>
 </html>
