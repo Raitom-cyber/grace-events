@@ -255,11 +255,12 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       <g class="m-k"><circle cx="182" cy="178" r="17"/><text x="182" y="183">12</text></g>
       <g class="m-g"><circle cx="216" cy="130" r="17"/><text x="216" y="135">13</text></g>
       <g class="m-c"><circle cx="182" cy="82" r="17"/><text x="182" y="87">14</text></g>
-      <g class="m-c"><circle cx="116" cy="166" r="17"/><text x="116" y="171">15</text></g>
-      <g class="m-c"><circle cx="116" cy="104" r="17"/><text x="116" y="109">16</text></g>
-      <g class="m-c"><circle cx="75" cy="52" r="17"/><text x="75" y="57">17</text></g>
-      <g class="m-c"><circle cx="34" cy="98" r="17"/><text x="34" y="103">18</text></g>
-      <g class="m-c"><circle cx="34" cy="162" r="17"/><text x="34" y="167">19</text></g>
+      <!-- 室内②：2026-12-16 南さんの最終配置図（上のまん中＝15、左上＝17、右上＝16、左下＝18、右下＝19） -->
+      <g class="m-c"><circle cx="75" cy="54" r="17"/><text x="75" y="59">15</text></g>
+      <g class="m-c"><circle cx="114" cy="106" r="17"/><text x="114" y="111">16</text></g>
+      <g class="m-c"><circle cx="36" cy="106" r="17"/><text x="36" y="111">17</text></g>
+      <g class="m-c"><circle cx="36" cy="166" r="17"/><text x="36" y="171">18</text></g>
+      <g class="m-c"><circle cx="114" cy="166" r="17"/><text x="114" y="171">19</text></g>
     </svg>
     <div id="mapList" class="map-list"></div>
   </section>
@@ -317,7 +318,7 @@ var SHOPS = [
  {no:2, name:'あしたのぱん fufu',         cat:'food',  what:'国産小麦と自家製酵母のパン・お菓子',         gift:'', cond:'',  insta:'ashitanopan_fufu',      form:'', bio:'国産小麦と自家製酵母。卵・乳を使わないベーグルとパン 🥯', logo:'logo/ashitanopan_fufu.jpg'},
  {no:3, name:'京櫻',                      cat:'food',  what:'馬肉コロッケ・さくらメンチ・弁当・鯨のはりはり汁', gift:'', cond:'', insta:'mio931014',          form:'', bio:'熊本の恵みをマルシェで。馬肉コロッケが人気 🌸', logo:'logo/mio931014.jpg'},
  {no:4, name:'ふくふく堂',                cat:'food',  what:'ベビーカステラ',                             gift:'', cond:'',  insta:'fukufukudou33',         form:'', bio:'国産小麦で焼き上げるベビーカステラ。味もトッピングもいろいろ 😋', logo:'logo/fukufukudou33.jpg'},
- {no:5, name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao',     form:'', bio:'岸里玉出のカフェ。こだわりの珈琲を持ってきてくれます ☕', logo:'logo/rabbitcoffee_isao.jpg'},
+ {no:5, name:'rabbit coffee',             cat:'food',  what:'ハンドドリップ・焙煎豆・ドリップパック',     gift:'', cond:'',  insta:'rabbitcoffee_isao,rabbitcoffee_keiko', form:'', bio:'岸里玉出のカフェ。こだわりの珈琲を持ってきてくれます ☕', logo:'logo/rabbitcoffee_isao.jpg'},
  {no:6, name:"Donchan's Tacos",           cat:'food',  what:'タコス・タコライス・うどん',                 gift:'', cond:'',  insta:'donchan.s.tacoskishiwada', form:'', bio:'岸和田のタコス屋さん。テント販売やキッチンカーでも出店しています 🌮', logo:'logo/donchan.s.tacoskishiwada.jpg', video:'https://www.youtube.com/watch?v=sQsa5dh3h4k'},
  {no:7, name:'ふくもと（福本商店）',      cat:'goods', what:'くじびき・シール販売',                       gift:'', cond:'',  insta:'fukumotoshoten0113',    form:'', logo:'logo/fukumotoshoten0113.jpg', tags:['子ども向け']},
  {no:9, name:'プライベートサロン Bonita', cat:'care',  what:'耳つぼジュエリー・耳ととのうエステ',         gift:'', cond:'',  insta:'sayu.ear.pro.osaka',    form:'', bio:'東岸和田のプライベートサロン 🌿', logo:'logo/sayu.ear.pro.osaka.jpg'},
@@ -372,7 +373,9 @@ function formUrl(s){ var u = String(s.form || '').trim(); if (!u) return ''; try
   if (x.protocol !== 'https:' || x.username || x.password || x.port) return '';
   var ok = x.hostname === 'forms.gle' || (x.hostname === 'docs.google.com' && x.pathname.indexOf('/forms/') === 0);
   return ok ? x.href : ''; } catch (e) { return ''; } }
-function igId(s){ var v = String(s.insta || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').split(/[/?#]/)[0]; return (/^[A-Za-z0-9._]{1,30}$/.test(v) && /[A-Za-z0-9_]/.test(v)) ? v : ''; }
+function igOne(x){ var v = String(x || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').split(/[/?#]/)[0]; return (/^[A-Za-z0-9._]{1,30}$/.test(v) && /[A-Za-z0-9_]/.test(v)) ? v : ''; }
+// 2026-12-16：insta に「,」で区切って2つ以上書くと、ボタンが2つ以上出る（例：rabbit coffee のご夫婦）
+function igIds(s){ return String(s.insta || '').split(/[,、\s]+/).map(igOne).filter(function(v){ return v; }); }
 
 function areaOf(n){ return n <= 8 ? '境内' : n <= 14 ? '本堂' : n <= 19 ? '室内②' : '本堂の前'; }
 // 会場マップの下の一覧（SHOPS の no から作る。12番は手形アート）
@@ -393,19 +396,19 @@ function draw(cat){
   var live = document.getElementById('live'); if (live) live.hidden = !(cat === 'all' || cat === 'care');
   SHOPS.forEach(function(s, i){
     if (cat !== 'all' && s.cat !== cat) return;
-    var k = CAT[s.cat], note = '', form = s.survey === 'no' ? '' : formUrl(s), ig = igId(s);
+    var k = CAT[s.cat], note = '', form = s.survey === 'no' ? '' : formUrl(s), ig = igIds(s);
     if (form) {
       var gift = s.gift || '100円引き';
       var cond = s.cond === '-' ? '' : (s.cond || '500円以上のお買い上げで');
       note = 'アンケートの特典：' + (cond ? cond + ' ' : '') + gift;
     }
     var logo = /^logo\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(s.logo || '') ? s.logo : '';
-    // F1：お店にアンケートのQRがある（演奏・無料のブース・対象外の店を除く）なら札を出す
+    // F1：上の COUPON_OK に番号がある店だけ「100円引きOK」の札を出す
     var qr = COUPON_OK.indexOf(s.no) >= 0;  // 上の COUPON_OK に番号がある店だけ
     h += '<article class="shop' + (s.cat === 'host' ? ' host' : '') + '"' + (s.no ? ' id="shop-' + (+s.no) + '" tabindex="-1"' : '') + (s.cat === 'host' ? '' : ' style="--bg:' + k.bg + ';--c:' + k.c + '"') + '>' +
          '<span class="ico" aria-hidden="true">' + (logo ? '<img src="' + logo + '" alt="" loading="lazy" width="48" height="48">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + k.svg + '</svg>') + '</span>' +
          (qr ? '<span class="tag">100円引きOK</span>' : '') +
-         '<p class="kind">' + esc(s.kind || k.label) + (s.no ? '<a class="pin" href="' + (s.live ? '#live' : '#map') + '" data-pin="' + (+s.no) + '" aria-label="' + esc(s.name) + 'の場所を会場マップで見る">📍' + areaOf(s.no) + ' ' + s.no + '</a>' : '') + '</p>' +
+         '<p class="kind">' + esc(s.kind || k.label) + (s.no ? '<a class="pin" href="' + (s.live ? '#live' : '#map') + '" data-pin="' + (+s.no) + '" aria-label="' + esc(s.name) + (s.live ? 'の演奏の案内を見る' : 'の場所を会場マップで見る') + '">📍' + areaOf(s.no) + ' ' + s.no + '</a>' : '') + '</p>' +
          '<h3>' + esc(s.name) + '</h3>' +
          (s.motto ? '<p class="motto">' + esc(s.motto) + '</p>' + (s.bio ? '<p class="bio">' + esc(s.bio) + '</p>' : '') + '<p class="small">' + esc(s.what) + '</p>'
                   : '<p class="what">' + esc(s.what) + '</p>' + (s.bio ? '<p class="bio">' + esc(s.bio) + '</p>' : '')) +
@@ -414,7 +417,7 @@ function draw(cat){
          (s.survey === 'no' ? '<p class="off">このお店はアンケートの特典の対象外です</p>' : '') +
          '<div class="btns">' +
          (form ? '<a class="sv" data-i="' + i + '" href="' + esc(form) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + 'のアンケートに答える">' + PEN + 'アンケートに答える</a>' : '') +
-         (ig ? '<a class="ig" data-i="' + i + '" href="https://www.instagram.com/' + ig + '/" target="_blank" rel="noopener" aria-label="' + esc(s.name) + 'のインスタを見る">' + IG + 'インスタを見る</a>' : '') +
+         ig.map(function(id){ return '<a class="ig" data-i="' + i + '" href="https://www.instagram.com/' + id + '/" target="_blank" rel="noopener" aria-label="' + esc(s.name) + (ig.length > 1 ? 'の @' + id : '') + 'のインスタを見る">' + IG + (ig.length > 1 ? '@' + id : 'インスタを見る') + '</a>'; }).join('') +
          (/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{6,}$/.test(s.video || '') ? '<a class="ig" data-i="' + i + '" data-v="1" href="' + esc(s.video) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + 'の紹介動画を見る">' + PLAY + '紹介動画を見る</a>' : '') +
          (s.live ? '<a class="ig" href="#live">演奏の紹介を見る</a>' : '') +
          '</div></article>';
